@@ -1,8 +1,9 @@
-using SchoolLibrary.Data.Models;
+﻿using SchoolLibrary.Data.Models;
+
 namespace SchoolLibrary.Data.Repositories;
 
 public interface IBookRepository
 {
-    IReadOnlyList<Book> GetAll();
+    List<BookListItem> GetList(string? search);
     Book? GetById(int id);
 }

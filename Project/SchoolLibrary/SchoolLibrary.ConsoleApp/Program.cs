@@ -1,30 +1,80 @@
-﻿using SchoolLibrary.Services;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using SchoolLibrary.Data;
 using SchoolLibrary.Data.Repositories;
-Console.OutputEncoding = Encoding.UTF8;
-IBookRepositories repositories = new InMemoryBookRepositories();
-BookService service = new BookService();
+using SchoolLibrary.Services;
+
+var configuration = new ConfigurationBuilder()
+    .SetBasePath(AppContext.BaseDirectory)
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+    .Build();
+
+var services = new ServiceCollection();
+services.AddDbContext<LibraryDbContext>(options =>
+    options.UseSqlServer(configuration.GetConnectionString("Library")));
+services.AddScoped<IBookRepository, EfBookRepository>();
+services.AddScoped<BookService>();
+
+var serviceProvider = services.BuildServiceProvider();
 
 bool running = true;
 while (running)
 {
-    Console.WriteLine("1-Покави всички книги");
-    Console.WriteLine("0-Изход");
-    Console.Write("Избор:");
-
+    Console.WriteLine("=== Училищна библиотека ===");
+    Console.WriteLine("1. Всички книги / Търсене");
+    Console.WriteLine("2. Детайли за книга по номер (Id)");
+    Console.WriteLine("0. Изход");
+    Console.Write("Избор: ");
     string? choice = Console.ReadLine();
 
-    if (choice == null)
-    {
-        break;
-    }
+    using var scope = serviceProvider.CreateScope();
+    var bookService = scope.ServiceProvider.GetRequiredService<BookService>();
 
     if (choice == "1")
     {
-        var books = service.GetAllBooks();
-        foreach (var book in books)
+        Console.Write("Търсене по заглавие или автор (Enter за всички): ");
+        string? search = Console.ReadLine();
+        var books = bookService.SearchBooks(search);
+
+        Console.WriteLine();
+        Console.WriteLine($"{"№",-4} | {"Заглавие",-40} | {"Автор",-22} | {"Жанр",-20} | {"Год.",-5} | Наличност");
+        Console.WriteLine(new string('-', 110));
+
+        foreach (var b in books)
         {
-            Console.WriteLine($"{book.Id}. {book.Title}. {book.Author}");
+            Console.ForegroundColor = b.AvailableCopies > 0 ? ConsoleColor.Green : ConsoleColor.Red;
+            string availability = $"{b.AvailableCopies} от {b.TotalCopies}";
+            Console.ResetColor();
+
+            Console.Write($"{b.Id,-4} | {b.Title,-40} | {b.Author,-22} | {b.GenreName,-20} | {b.Year,-5} | ");
+            Console.ForegroundColor = b.AvailableCopies > 0 ? ConsoleColor.Green : ConsoleColor.Red;
+            Console.WriteLine(availability);
+            Console.ResetColor();
+        }
+    }
+    else if (choice == "2")
+    {
+        Console.Write("Въведете Id на книга: ");
+        if (int.TryParse(Console.ReadLine(), out int id))
+        {
+            var book = bookService.GetBook(id);
+            if (book == null)
+            {
+                Console.WriteLine("Книгата не е намерена.");
+            }
+            else
+            {
+                Console.WriteLine($"\nЗаглавие: {book.Title}");
+                Console.WriteLine($"Автор: {book.Author}");
+                Console.WriteLine($"Жанр: {book.Genre.Name}");
+                Console.WriteLine($"Година: {book.Year}");
+                Console.WriteLine($"Общо копия: {book.TotalCopies}");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Невалиден номер.");
         }
     }
     else if (choice == "0")
@@ -33,7 +83,8 @@ while (running)
     }
     else
     {
-        Console.WriteLine("Invalid choice. Please try again.");
+        Console.WriteLine("Невалиден избор. Опитайте отново.");
     }
+
     Console.WriteLine();
 }
