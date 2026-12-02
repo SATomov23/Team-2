@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SchoolLibrary.Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4174c6b6d02eb7a29d6de96cb87bc81dc5ec8565")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de5363e0cb5d2e5e9b9e603a4f47e95f88af3060")]
 [assembly: System.Reflection.AssemblyProductAttribute("SchoolLibrary.Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SchoolLibrary.Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -38,3 +38,11 @@ H:\11-v-student-work\Students\Rosica Parapanova\Project\SchoolLibrary\SchoolLibr
 H:\11-v-student-work\Students\Rosica Parapanova\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.pdb
 H:\11-v-student-work\Students\Rosica Parapanova\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.genruntimeconfig.cache
 H:\11-v-student-work\Students\Rosica Parapanova\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\ref\SchoolLibrary.ConsoleApp.dll
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.csproj.AssemblyReference.cache
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.AssemblyInfoInputs.cache
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.AssemblyInfo.cs
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.csproj.CoreCompileInputs.cache
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.dll
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\refint\SchoolLibrary.ConsoleApp.dll
+C:\Users\MNDiamarov23\Downloads\Team-2\Project\SchoolLibrary\SchoolLibrary.ConsoleApp\obj\Debug\net9.0\SchoolLibrary.ConsoleApp.pdb
