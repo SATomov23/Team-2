@@ -1,0 +1,175 @@
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\GKNedyalkov23\Documents\project\11-v-student-work\Students\Grigori Nedyalkov\project\SchoolLibrary\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\GKNedyalkov23\Documents\New folder\11-v-student-work\Students\Grigori Nedyalkov\project\28-10-2026\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+D:\Desktop\Нова папка (7)\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+D:\Desktop\Нова папка\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\user\11-v-student-work\Students\Grigori Nedyalkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\user\11-v-student-work\Students\Mihail Tsonkov\project\GUIProject\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\MMTsonkov23\Pictures\11-v-student-work\Students\Mihail Tsonkov\project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+C:\Users\RVParapanova23\Downloads\11-v-student-work\Students\Martin Dimarov\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.deps.json
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.dll
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Services.pdb
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.dll
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.AssemblyReference.cache
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.GeneratedMSBuildEditorConfig.editorconfig
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfoInputs.cache
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.AssemblyInfo.cs
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.csproj.CoreCompileInputs.cache
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.sourcelink.json
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLi.D8EAE327.Up2Date
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.dll
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\refint\SchoolLibrary.Services.dll
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\SchoolLibrary.Services.pdb
+H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Services\obj\Debug\net9.0\ref\SchoolLibrary.Services.dll
