@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj": {}
+    "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj": {}
   },
   "projects": {
-    "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj": {
+    "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj",
+        "projectUniqueName": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj",
         "projectName": "SchoolLibrary.Data",
-        "projectPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj",
+        "projectPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj",
         "packagesPath": "C:\\Users\\RVParapanova23\\.nuget\\packages\\",
-        "outputPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\obj\\",
+        "outputPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\RVParapanova23\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -43,6 +43,18 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -63,14 +75,14 @@
         }
       }
     },
-    "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj": {
+    "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj",
+        "projectUniqueName": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj",
         "projectName": "SchoolLibrary.Services",
-        "projectPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj",
+        "projectPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj",
         "packagesPath": "C:\\Users\\RVParapanova23\\.nuget\\packages\\",
-        "outputPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\obj\\",
+        "outputPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\RVParapanova23\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -85,8 +97,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj": {
-                "projectPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj"
+              "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj": {
+                "projectPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj"
               }
             }
           }
@@ -126,14 +138,14 @@
         }
       }
     },
-    "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj": {
+    "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
         "projectName": "SchoolLibrary.Tests",
-        "projectPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
+        "projectPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
         "packagesPath": "C:\\Users\\RVParapanova23\\.nuget\\packages\\",
-        "outputPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\obj\\",
+        "outputPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\RVParapanova23\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -148,11 +160,11 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj": {
-                "projectPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj"
+              "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj": {
+                "projectPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Data\\SchoolLibrary.Data.csproj"
               },
-              "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj": {
-                "projectPath": "H:\\Team 2\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj"
+              "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj": {
+                "projectPath": "C:\\Users\\RVParapanova23\\Documents\\Team-2\\Project\\11-11-2026\\SchoolLibrary.Services\\SchoolLibrary.Services.csproj"
               }
             }
           }

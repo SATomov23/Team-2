@@ -132,3 +132,15 @@ H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLi
 H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\refint\SchoolLibrary.Data.dll
 H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.pdb
 H:\Team 2\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\ref\SchoolLibrary.Data.dll
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\bin\Debug\net9.0\SchoolLibrary.Data.deps.json
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\bin\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\bin\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.AssemblyInfoInputs.cache
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.AssemblyInfo.cs
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.csproj.CoreCompileInputs.cache
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.sourcelink.json
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.dll
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\refint\SchoolLibrary.Data.dll
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\SchoolLibrary.Data.pdb
+C:\Users\RVParapanova23\Documents\Team-2\Project\11-11-2026\SchoolLibrary.Data\obj\Debug\net9.0\ref\SchoolLibrary.Data.dll
