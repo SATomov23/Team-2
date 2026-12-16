@@ -1,0 +1,14 @@
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\bin\Debug\net9.0\SchoolLibrary.UI.exe
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\bin\Debug\net9.0\SchoolLibrary.UI.deps.json
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\bin\Debug\net9.0\SchoolLibrary.UI.runtimeconfig.json
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\bin\Debug\net9.0\SchoolLibrary.UI.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\bin\Debug\net9.0\SchoolLibrary.UI.pdb
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.AssemblyInfoInputs.cache
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.AssemblyInfo.cs
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.csproj.CoreCompileInputs.cache
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\refint\SchoolLibrary.UI.dll
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.pdb
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\SchoolLibrary.UI.genruntimeconfig.cache
+C:\Users\GKNedyalkov23\RiderProjects\SchoolLibrary\SchoolLibrary.UI\obj\Debug\net9.0\ref\SchoolLibrary.UI.dll

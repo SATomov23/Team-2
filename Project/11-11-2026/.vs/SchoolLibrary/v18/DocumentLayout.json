@@ -1,0 +1,165 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8568352C-6BA9-44EE-B95C-B410EC3BBCC9}|SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.tests\\bookservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8568352C-6BA9-44EE-B95C-B410EC3BBCC9}|SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj|solutionrelative:schoollibrary.tests\\bookservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\views\\books\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\views\\books\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2617C16-4A2A-4B55-B36C-63A561CD1382}|SchoolLibrary.ConsoleApp\\SchoolLibrary.ConsoleApp.csproj|solutionrelative:schoollibrary.consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8568352C-6BA9-44EE-B95C-B410EC3BBCC9}|SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj|c:\\users\\user\\11-v-student-work\\students\\grigori nedyalkov\\project\\guiproject\\schoollibrary.tests\\schoollibrary.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8568352C-6BA9-44EE-B95C-B410EC3BBCC9}|SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj|solutionrelative:schoollibrary.tests\\schoollibrary.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAC0AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-17T16:11:48.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-17T16:11:45.319Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-17T16:11:42.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\Books\\Index.cshtml",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Views\\Books\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Views\\Books\\Index.cshtml",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Views\\Books\\Index.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-17T16:11:16.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Properties\\launchSettings.json",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-17T16:11:01.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BooksController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Controllers\\BooksController.cs",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Controllers\\BooksController.cs",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Controllers\\BooksController.cs",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Controllers\\BooksController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T16:10:54.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BookServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.Tests\\BookServiceTests.cs",
+              "RelativeDocumentMoniker": "SchoolLibrary.Tests\\BookServiceTests.cs",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.Tests\\BookServiceTests.cs",
+              "RelativeToolTip": "SchoolLibrary.Tests\\BookServiceTests.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T13:43:56.946Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SchoolLibrary.Tests.csproj",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
+              "RelativeDocumentMoniker": "SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
+              "RelativeToolTip": "SchoolLibrary.Tests\\SchoolLibrary.Tests.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-02T13:43:11.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Program.cs",
+              "RelativeDocumentMoniker": "SchoolLibrary.ConsoleApp\\Program.cs",
+              "ToolTip": "C:\\Users\\user\\11-v-student-work\\Students\\Grigori Nedyalkov\\project\\GUIProject\\SchoolLibrary.ConsoleApp\\Program.cs",
+              "RelativeToolTip": "SchoolLibrary.ConsoleApp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T13:42:46.539Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

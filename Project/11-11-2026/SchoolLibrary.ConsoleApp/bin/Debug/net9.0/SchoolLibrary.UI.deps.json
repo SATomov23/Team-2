@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "SchoolLibrary.UI/1.0.0": {
+        "runtime": {
+          "SchoolLibrary.UI.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SchoolLibrary.UI/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
