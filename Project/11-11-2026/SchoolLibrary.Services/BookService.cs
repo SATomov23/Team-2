@@ -2,8 +2,10 @@ using SchoolLibrary.Data.Models;
 
 namespace SchoolLibrary.Services;
 
-public class BookService(ILibraryRepository repository)
+public class BookService(ILibraryRepository repository, LoanService? loanService = null)
 {
+    private readonly LoanService loans = loanService ?? new LoanService(repository);
+
     public IReadOnlyList<Book> GetAllBooks() => SearchBooks(null);
 
     public Book? GetBook(int id) => repository.Books.SingleOrDefault(b => b.Id == id);
@@ -87,4 +89,27 @@ public class BookService(ILibraryRepository repository)
     // The original form only sends title and author. Never invent missing catalog data.
     public string AddBook(string title, string author) =>
         "Попълнете също година, брой копия и жанр.";
+
+    // The original controller submits a book ID without a reader or loan ID.
+    public string BorrowBook(int id, int? readerId = null)
+    {
+        if (readerId == null)
+            return "Изберете читател за заемането.";
+
+        loans.BorrowBook(id, readerId.Value);
+        return "Книгата е заета успешно.";
+    }
+
+    public string ReturnBook(int id)
+    {
+        var activeIds = repository.Loans.Where(l => l.BookId == id && l.ReturnDate == null)
+            .Select(l => l.Id).Take(2).ToList();
+        if (activeIds.Count == 0)
+            return "Книгата не е заета.";
+        if (activeIds.Count > 1)
+            return "Изберете конкретно заемане за връщане.";
+
+        loans.ReturnBook(activeIds[0]);
+        return "Книгата е върната успешно.";
+    }
 }

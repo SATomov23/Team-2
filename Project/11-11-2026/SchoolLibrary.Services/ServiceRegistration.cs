@@ -10,6 +10,7 @@ public static class ServiceRegistration
         services.AddScoped<BookService>();
         services.AddScoped<GenreService>();
         services.AddScoped<ReaderService>();
+        services.AddScoped<LoanService>();
         return services;
     }
 }
