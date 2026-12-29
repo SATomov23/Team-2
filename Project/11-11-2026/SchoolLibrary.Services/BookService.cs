@@ -1,6 +1,9 @@
+using Microsoft.EntityFrameworkCore;
 using SchoolLibrary.Data.Models;
 
 namespace SchoolLibrary.Services;
+
+public enum BookSort { Title, Author, Year }
 
 public class BookService(ILibraryRepository repository, LoanService? loanService = null)
 {
@@ -8,9 +11,49 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
 
     public IReadOnlyList<Book> GetAllBooks() => SearchBooks(null);
 
-    public Book? GetBook(int id) => repository.Books.SingleOrDefault(b => b.Id == id);
+    public Book? GetBook(int id) =>
+        repository.Books.Include(b => b.Genre).Include(b => b.Loans).SingleOrDefault(b => b.Id == id);
 
-    public IReadOnlyList<Book> SearchBooks(string? query)
+    public IReadOnlyList<Book> SearchBooks(string? query) =>
+        Search(query).Include(b => b.Genre).OrderBy(b => b.Title).ThenBy(b => b.Id).ToList();
+
+    public IReadOnlyList<BookListItem> GetCatalog(string? query = null, int? genreId = null,
+        bool? available = null, BookSort sort = BookSort.Title)
+    {
+        var books = Search(query);
+        if (genreId.HasValue)
+            books = books.Where(b => b.GenreId == genreId.Value);
+
+        var active = repository.Loans.Where(l => l.ReturnDate == null);
+        var items = from book in books
+                    join genre in repository.Genres on book.GenreId equals genre.Id
+                    select new BookListItem
+                    {
+                        Id = book.Id,
+                        Title = book.Title,
+                        Author = book.Author,
+                        GenreName = genre.Name,
+                        Year = book.Year,
+                        TotalCopies = book.TotalCopies,
+                        AvailableCopies = book.TotalCopies - active.Count(l => l.BookId == book.Id)
+                    };
+
+        if (available == true)
+            items = items.Where(b => b.AvailableCopies > 0);
+        else if (available == false)
+            items = items.Where(b => b.AvailableCopies <= 0);
+
+        var sorted = sort switch
+        {
+            BookSort.Title => items.OrderBy(b => b.Title),
+            BookSort.Author => items.OrderBy(b => b.Author).ThenBy(b => b.Title),
+            BookSort.Year => items.OrderBy(b => b.Year).ThenBy(b => b.Title),
+            _ => throw new ArgumentOutOfRangeException(nameof(sort))
+        };
+        return sorted.ThenBy(b => b.Id).ToList();
+    }
+
+    private IQueryable<Book> Search(string? query)
     {
         var books = repository.Books;
         if (!string.IsNullOrWhiteSpace(query))
@@ -18,7 +61,7 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
             string term = query.Trim().ToUpper();
             books = books.Where(b => b.Title.ToUpper().Contains(term) || b.Author.ToUpper().Contains(term));
         }
-        return books.OrderBy(b => b.Title).ToList();
+        return books;
     }
 
     public int GetAvailableCopies(int id)
@@ -63,7 +106,7 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
     }
 
     private Book FindBook(int id) =>
-        GetBook(id) ?? throw new KeyNotFoundException("Книгата не е намерена.");
+        repository.Books.SingleOrDefault(b => b.Id == id) ?? throw new KeyNotFoundException("Книгата не е намерена.");
 
     private int ActiveLoans(int id) =>
         repository.Loans.Count(l => l.BookId == id && l.ReturnDate == null);

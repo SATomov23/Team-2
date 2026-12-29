@@ -11,6 +11,7 @@ public static class ServiceRegistration
         services.AddScoped<GenreService>();
         services.AddScoped<ReaderService>();
         services.AddScoped<LoanService>();
+        services.AddScoped<StatisticsService>();
         return services;
     }
 }
