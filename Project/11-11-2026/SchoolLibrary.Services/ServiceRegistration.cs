@@ -9,6 +9,7 @@ public static class ServiceRegistration
         services.AddScoped<ILibraryRepository, LibraryRepository>();
         services.AddScoped<BookService>();
         services.AddScoped<GenreService>();
+        services.AddScoped<ReaderService>();
         return services;
     }
 }
