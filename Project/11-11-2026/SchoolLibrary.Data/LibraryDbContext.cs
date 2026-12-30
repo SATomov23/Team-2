@@ -27,6 +27,8 @@ public class LibraryDbContext : DbContext
 
             entity.HasIndex(g => g.Name)
                 .IsUnique();
+
+            entity.ToTable(t => t.HasCheckConstraint("CK_Genre_Name", "LEN([Name]) > 0"));
         });
 
         modelBuilder.Entity<Book>(entity =>
@@ -39,7 +41,11 @@ public class LibraryDbContext : DbContext
                 .IsRequired()
                 .HasMaxLength(100);
 
-            entity.ToTable(t => t.HasCheckConstraint("CK_Book_TotalCopies", "[TotalCopies] >= 1"));
+            entity.ToTable(t =>
+            {
+                t.HasCheckConstraint("CK_Book_TotalCopies", "[TotalCopies] >= 1");
+                t.HasCheckConstraint("CK_Book_Details", "LEN([Title]) > 0 AND LEN([Author]) > 0");
+            });
 
             entity.HasOne(b => b.Genre)
                 .WithMany(g => g.Books)
@@ -65,11 +71,28 @@ public class LibraryDbContext : DbContext
                 .HasMaxLength(256);
 
             entity.Ignore(r => r.FullName);
+            entity.ToTable(t => t.HasCheckConstraint("CK_Reader_Details",
+                "LEN([FirstName]) > 0 AND LEN([LastName]) > 0 AND LEN([Grade]) > 0"));
         });
 
         modelBuilder.Entity<Loan>(entity =>
         {
-            entity.ToTable(t => t.HasCheckConstraint("CK_Loan_DueDate", "[DueDate] >= [LoanDate]"));
+            entity.ToTable(t =>
+            {
+                t.HasCheckConstraint("CK_Loan_DueDate", "[DueDate] >= [LoanDate]");
+                t.HasCheckConstraint("CK_Loan_ReturnDate", "[ReturnDate] IS NULL OR [ReturnDate] >= [LoanDate]");
+            });
+
+            // History queries need all loans, including those outside the filtered index.
+            entity.HasIndex(loan => loan.BookId);
+
+            // A reader may borrow the same book again after returning it.
+            entity.HasIndex(loan => new { loan.BookId, loan.ReaderId })
+                .IsUnique()
+                .HasFilter("[ReturnDate] IS NULL");
+
+            entity.HasIndex(loan => loan.DueDate)
+                .HasFilter("[ReturnDate] IS NULL");
 
             entity.HasOne(loan => loan.Book)
                 .WithMany(book => book.Loans)
@@ -82,7 +105,6 @@ public class LibraryDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // Начални данни: 4 жанра
         modelBuilder.Entity<Genre>().HasData(
             new Genre { Id = 1, Name = "Българска класика" },
             new Genre { Id = 2, Name = "Фентъзи" },
@@ -90,7 +112,6 @@ public class LibraryDbContext : DbContext
             new Genre { Id = 4, Name = "История и наука" }
         );
 
-        // Начални данни: 10 книги (Книга 10 е с 1 копие и е заета)
         modelBuilder.Entity<Book>().HasData(
             new Book { Id = 1, Title = "Под игото", Author = "Иван Вазов", Year = 1894, TotalCopies = 4, GenreId = 1 },
             new Book { Id = 2, Title = "Тютюн", Author = "Димитър Димов", Year = 1951, TotalCopies = 3, GenreId = 1 },
@@ -104,7 +125,6 @@ public class LibraryDbContext : DbContext
             new Book { Id = 10, Title = "Sapiens: Кратка история на човечеството", Author = "Ювал Ноа Харари", Year = 2011, TotalCopies = 1, GenreId = 4 }
         );
 
-        // Начални данни: 5 читатели
         modelBuilder.Entity<Reader>().HasData(
             new Reader { Id = 1, FirstName = "Иван", LastName = "Петров", Grade = "11А", Email = "ivan.petrov@school.bg" },
             new Reader { Id = 2, FirstName = "Мария", LastName = "Георгиева", Grade = "10Б", Email = "maria.g@school.bg" },
@@ -113,7 +133,7 @@ public class LibraryDbContext : DbContext
             new Reader { Id = 5, FirstName = "Георги", LastName = "Тодоров", Grade = "12Б", Email = null }
         );
 
-        // Начални данни: 3 заемания (1 активно на книга 10 с 1 копие, 1 просрочено, 1 върнато)
+        // Keep HasData deterministic. RefreshDemoLoanDates adjusts only untouched demo loans.
         modelBuilder.Entity<Loan>().HasData(
             new Loan
             {
@@ -122,7 +142,7 @@ public class LibraryDbContext : DbContext
                 ReaderId = 1,
                 LoanDate = new DateTime(2026, 11, 25),
                 DueDate = new DateTime(2026, 12, 15),
-                ReturnDate = null // Активно заемане (книга 10 има 1 копие -> 0 от 1 налични)
+                ReturnDate = null
             },
             new Loan
             {
@@ -131,7 +151,7 @@ public class LibraryDbContext : DbContext
                 ReaderId = 2,
                 LoanDate = new DateTime(2026, 10, 10),
                 DueDate = new DateTime(2026, 11, 10),
-                ReturnDate = null // Просрочено заемане
+                ReturnDate = null
             },
             new Loan
             {
@@ -140,7 +160,7 @@ public class LibraryDbContext : DbContext
                 ReaderId = 3,
                 LoanDate = new DateTime(2026, 10, 1),
                 DueDate = new DateTime(2026, 10, 20),
-                ReturnDate = new DateTime(2026, 10, 18) // Върнато заемане
+                ReturnDate = new DateTime(2026, 10, 18)
             }
         );
     }
