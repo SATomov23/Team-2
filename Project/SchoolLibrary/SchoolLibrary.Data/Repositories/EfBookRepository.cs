@@ -43,4 +43,25 @@ public class EfBookRepository : IBookRepository
             .Include(b => b.Genre)
             .FirstOrDefault(b => b.Id == id);
     }
+
+    public void Add(Book book)
+    {
+        _context.Books.Add(book);
+        _context.SaveChanges();
+    }
+
+    public void Update(Book book)
+    {
+        _context.Entry(book).State = EntityState.Modified;
+        _context.SaveChanges();
+    }
+
+    public void Delete(Book book)
+    {
+        _context.Books.Remove(book);
+        _context.SaveChanges();
+    }
+
+    public int CountActiveLoans(int bookId) => _context.Loans
+        .Count(loan => loan.BookId == bookId && loan.ReturnDate == null);
 }

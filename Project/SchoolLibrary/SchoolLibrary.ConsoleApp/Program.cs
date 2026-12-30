@@ -8,6 +8,7 @@ var services = new ServiceCollection();
 services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(LibraryConfiguration.GetConnectionString()));
 services.AddScoped<IBookRepository, EfBookRepository>();
+services.AddScoped<IGenreRepository, EfGenreRepository>();
 services.AddScoped<BookService>();
 
 var serviceProvider = services.BuildServiceProvider();
