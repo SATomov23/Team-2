@@ -14,7 +14,7 @@ public class EfBookRepository : IBookRepository
 
     public List<BookListItem> GetList(BookFilter filter)
     {
-        IQueryable<Book> query = _context.Books.AsNoTracking();
+        IQueryable<Book> query = _context.Books.AsNoTracking().Where(book => !book.IsArchived);
 
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
@@ -57,7 +57,7 @@ public class EfBookRepository : IBookRepository
     {
         return _context.Books
             .Include(b => b.Genre)
-            .FirstOrDefault(b => b.Id == id);
+            .FirstOrDefault(b => b.Id == id && !b.IsArchived);
     }
 
     public void Add(Book book)
@@ -74,8 +74,21 @@ public class EfBookRepository : IBookRepository
 
     public void Delete(Book book)
     {
-        _context.Books.Remove(book);
-        _context.SaveChanges();
+        new LibraryRepository(_context).Write(() =>
+        {
+            if (CountActiveLoans(book.Id) != 0)
+                throw new InvalidOperationException("Не може да се изтрие книга с активно заемане.");
+
+            if (_context.Loans.Any(loan => loan.BookId == book.Id))
+            {
+                book.IsArchived = true;
+                _context.Entry(book).Property(item => item.IsArchived).IsModified = true;
+            }
+            else
+            {
+                _context.Books.Remove(book);
+            }
+        });
     }
 
     public int CountActiveLoans(int bookId) => _context.Loans

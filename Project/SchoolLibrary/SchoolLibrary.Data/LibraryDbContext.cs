@@ -70,6 +70,16 @@ public class LibraryDbContext : DbContext
         modelBuilder.Entity<Loan>(entity =>
         {
             entity.ToTable(t => t.HasCheckConstraint("CK_Loan_DueDate", "[DueDate] >= [LoanDate]"));
+
+            entity.HasOne(loan => loan.Book)
+                .WithMany(book => book.Loans)
+                .HasForeignKey(loan => loan.BookId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(loan => loan.Reader)
+                .WithMany(reader => reader.Loans)
+                .HasForeignKey(loan => loan.ReaderId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         // Начални данни: 4 жанра

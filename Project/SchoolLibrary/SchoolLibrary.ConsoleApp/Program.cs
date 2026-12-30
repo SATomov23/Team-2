@@ -1,17 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SchoolLibrary.Data;
-using SchoolLibrary.Data.Repositories;
 using SchoolLibrary.Services;
 
 var services = new ServiceCollection();
-services.AddDbContext<LibraryDbContext>(options =>
-    options.UseSqlServer(LibraryConfiguration.GetConnectionString()));
-services.AddScoped<IBookRepository, EfBookRepository>();
-services.AddScoped<IGenreRepository, EfGenreRepository>();
-services.AddScoped<IReaderRepository, EfReaderRepository>();
-services.AddScoped<ILoanRepository, EfLoanRepository>();
-services.AddScoped<IStatsRepository, EfStatsRepository>();
+services.AddLibraryData(LibraryConfiguration.GetConnectionString());
 services.AddScoped<BookService>();
 
 var serviceProvider = services.BuildServiceProvider();

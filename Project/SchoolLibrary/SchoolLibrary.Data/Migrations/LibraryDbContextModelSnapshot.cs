@@ -38,6 +38,9 @@ namespace SchoolLibrary.Data.Migrations
                     b.Property<int>("GenreId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -64,6 +67,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 1,
                             Author = "Иван Вазов",
                             GenreId = 1,
+                            IsArchived = false,
                             Title = "Под игото",
                             TotalCopies = 4,
                             Year = 1894
@@ -73,6 +77,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 2,
                             Author = "Димитър Димов",
                             GenreId = 1,
+                            IsArchived = false,
                             Title = "Тютюн",
                             TotalCopies = 3,
                             Year = 1951
@@ -82,6 +87,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 3,
                             Author = "Димитър Талев",
                             GenreId = 1,
+                            IsArchived = false,
                             Title = "Железният светилник",
                             TotalCopies = 3,
                             Year = 1952
@@ -91,6 +97,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 4,
                             Author = "Дж. К. Роулинг",
                             GenreId = 2,
+                            IsArchived = false,
                             Title = "Хари Потър и Философският камък",
                             TotalCopies = 5,
                             Year = 1997
@@ -100,6 +107,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 5,
                             Author = "Дж. Р. Р. Толкин",
                             GenreId = 2,
+                            IsArchived = false,
                             Title = "Властелинът на пръстените",
                             TotalCopies = 2,
                             Year = 1954
@@ -109,6 +117,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 6,
                             Author = "Франк Хърбърт",
                             GenreId = 3,
+                            IsArchived = false,
                             Title = "Дюн",
                             TotalCopies = 3,
                             Year = 1965
@@ -118,6 +127,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 7,
                             Author = "Айзък Азимов",
                             GenreId = 3,
+                            IsArchived = false,
                             Title = "Фондацията",
                             TotalCopies = 2,
                             Year = 1951
@@ -127,6 +137,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 8,
                             Author = "Джордж Оруел",
                             GenreId = 3,
+                            IsArchived = false,
                             Title = "1984",
                             TotalCopies = 4,
                             Year = 1949
@@ -136,6 +147,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 9,
                             Author = "Бил Брайсън",
                             GenreId = 4,
+                            IsArchived = false,
                             Title = "Кратка история на почти всичко",
                             TotalCopies = 2,
                             Year = 2003
@@ -145,6 +157,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 10,
                             Author = "Ювал Ноа Харари",
                             GenreId = 4,
+                            IsArchived = false,
                             Title = "Sapiens: Кратка история на човечеството",
                             TotalCopies = 1,
                             Year = 2011
@@ -278,6 +291,9 @@ namespace SchoolLibrary.Data.Migrations
                         .HasMaxLength(5)
                         .HasColumnType("nvarchar(5)");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -294,6 +310,7 @@ namespace SchoolLibrary.Data.Migrations
                             Email = "ivan.petrov@school.bg",
                             FirstName = "Иван",
                             Grade = "11А",
+                            IsArchived = false,
                             LastName = "Петров"
                         },
                         new
@@ -302,6 +319,7 @@ namespace SchoolLibrary.Data.Migrations
                             Email = "maria.g@school.bg",
                             FirstName = "Мария",
                             Grade = "10Б",
+                            IsArchived = false,
                             LastName = "Георгиева"
                         },
                         new
@@ -309,6 +327,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 3,
                             FirstName = "Николай",
                             Grade = "11В",
+                            IsArchived = false,
                             LastName = "Димитров"
                         },
                         new
@@ -317,6 +336,7 @@ namespace SchoolLibrary.Data.Migrations
                             Email = "elena.st@school.bg",
                             FirstName = "Елена",
                             Grade = "9А",
+                            IsArchived = false,
                             LastName = "Стоянова"
                         },
                         new
@@ -324,6 +344,7 @@ namespace SchoolLibrary.Data.Migrations
                             Id = 5,
                             FirstName = "Георги",
                             Grade = "12Б",
+                            IsArchived = false,
                             LastName = "Тодоров"
                         });
                 });
@@ -344,13 +365,13 @@ namespace SchoolLibrary.Data.Migrations
                     b.HasOne("SchoolLibrary.Data.Models.Book", "Book")
                         .WithMany("Loans")
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SchoolLibrary.Data.Models.Reader", "Reader")
                         .WithMany("Loans")
                         .HasForeignKey("ReaderId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Book");
