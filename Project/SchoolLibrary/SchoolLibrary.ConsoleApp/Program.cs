@@ -10,6 +10,7 @@ services.AddDbContext<LibraryDbContext>(options =>
 services.AddScoped<IBookRepository, EfBookRepository>();
 services.AddScoped<IGenreRepository, EfGenreRepository>();
 services.AddScoped<IReaderRepository, EfReaderRepository>();
+services.AddScoped<ILoanRepository, EfLoanRepository>();
 services.AddScoped<BookService>();
 
 var serviceProvider = services.BuildServiceProvider();
