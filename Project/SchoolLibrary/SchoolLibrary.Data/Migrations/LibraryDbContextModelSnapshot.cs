@@ -58,6 +58,8 @@ namespace SchoolLibrary.Data.Migrations
 
                     b.ToTable("Books", t =>
                         {
+                            t.HasCheckConstraint("CK_Book_Details", "LEN([Title]) > 0 AND LEN([Author]) > 0");
+
                             t.HasCheckConstraint("CK_Book_TotalCopies", "[TotalCopies] >= 1");
                         });
 
@@ -182,7 +184,10 @@ namespace SchoolLibrary.Data.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Genres");
+                    b.ToTable("Genres", t =>
+                        {
+                            t.HasCheckConstraint("CK_Genre_Name", "LEN([Name]) > 0");
+                        });
 
                     b.HasData(
                         new
@@ -234,11 +239,20 @@ namespace SchoolLibrary.Data.Migrations
 
                     b.HasIndex("BookId");
 
+                    b.HasIndex("DueDate")
+                        .HasFilter("[ReturnDate] IS NULL");
+
                     b.HasIndex("ReaderId");
+
+                    b.HasIndex("BookId", "ReaderId")
+                        .IsUnique()
+                        .HasFilter("[ReturnDate] IS NULL");
 
                     b.ToTable("Loans", t =>
                         {
                             t.HasCheckConstraint("CK_Loan_DueDate", "[DueDate] >= [LoanDate]");
+
+                            t.HasCheckConstraint("CK_Loan_ReturnDate", "[ReturnDate] IS NULL OR [ReturnDate] >= [LoanDate]");
                         });
 
                     b.HasData(
@@ -301,7 +315,10 @@ namespace SchoolLibrary.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Readers");
+                    b.ToTable("Readers", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reader_Details", "LEN([FirstName]) > 0 AND LEN([LastName]) > 0 AND LEN([Grade]) > 0");
+                        });
 
                     b.HasData(
                         new
