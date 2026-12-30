@@ -58,6 +58,21 @@ public class BookServiceTests
     }
 
     [Fact]
+    public void DeletingBookWithReturnedLoanArchivesItAndRetainsHistory()
+    {
+        var book = books.AddBook("Dune", "Herbert", 1965, 1, 1);
+        var loan = new Loan { BookId = book.Id, ReturnDate = new DateTime(2026, 12, 1) };
+        repository.Add(loan);
+
+        books.DeleteBook(book.Id);
+
+        Assert.True(book.IsArchived);
+        Assert.Null(books.GetBook(book.Id));
+        Assert.Empty(books.GetCatalog());
+        Assert.Same(loan, Assert.Single(repository.Loans));
+    }
+
+    [Fact]
     public void GenreNamesMustBeValidAndUnique()
     {
         Assert.Throws<ArgumentException>(() => genres.AddGenre(" "));

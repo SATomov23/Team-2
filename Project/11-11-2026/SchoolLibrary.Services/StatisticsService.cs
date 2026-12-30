@@ -29,8 +29,8 @@ public class StatisticsService(ILibraryRepository repository, TimeProvider? cloc
             .OrderBy(l => l.DueDate).ThenBy(l => l.Id).ToList();
 
         return new LibraryStatistics(
-            repository.Books.Count(),
-            repository.Readers.Count(),
+            repository.Books.Count(book => !book.IsArchived),
+            repository.Readers.Count(reader => !reader.IsArchived),
             active.Count(),
             active.Count(l => l.DueDate < today),
             GetTopBooks(),

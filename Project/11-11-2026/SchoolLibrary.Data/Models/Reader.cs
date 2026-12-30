@@ -13,6 +13,7 @@ public class Reader
     public string Grade { get; set; } = null!;
 
     public string? Email { get; set; }
+    public bool IsArchived { get; set; }
 
     public List<Loan> Loans { get; set; } = new();
 

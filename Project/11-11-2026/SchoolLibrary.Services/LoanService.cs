@@ -18,9 +18,9 @@ public class LoanService(ILibraryRepository repository, TimeProvider? clock = nu
         repository.Write(() =>
         {
             var today = Today;
-            var book = repository.Books.SingleOrDefault(b => b.Id == bookId)
+            var book = repository.Books.SingleOrDefault(b => b.Id == bookId && !b.IsArchived)
                 ?? throw new KeyNotFoundException("Книгата не е намерена.");
-            if (!repository.Readers.Any(r => r.Id == readerId))
+            if (!repository.Readers.Any(r => r.Id == readerId && !r.IsArchived))
                 throw new KeyNotFoundException("Читателят не е намерен.");
 
             var active = repository.Loans.Where(l => l.ReturnDate == null);

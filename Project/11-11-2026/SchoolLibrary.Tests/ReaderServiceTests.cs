@@ -38,6 +38,21 @@ public class ReaderServiceTests
     }
 
     [Fact]
+    public void DeletingReaderWithReturnedLoanArchivesThemAndRetainsHistory()
+    {
+        var reader = service.AddReader("Ada", "Lovelace", "11A");
+        var loan = new Loan { ReaderId = reader.Id, ReturnDate = new DateTime(2026, 12, 1) };
+        repository.Add(loan);
+
+        service.DeleteReader(reader.Id);
+
+        Assert.True(reader.IsArchived);
+        Assert.Null(service.GetReader(reader.Id));
+        Assert.Empty(service.GetAllReaders());
+        Assert.Same(loan, Assert.Single(repository.Loans));
+    }
+
+    [Fact]
     public void ProfileSeparatesActiveAndReturnedLoansForOneReader()
     {
         var reader = service.AddReader("Ada", "Lovelace", "11A");

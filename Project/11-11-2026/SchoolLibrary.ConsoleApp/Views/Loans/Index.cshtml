@@ -19,8 +19,26 @@
                 {
                     var loan = item.Loan;
                     <tr>
-                        <td><a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.Book.Title</a></td>
-                        <td><a asp-controller="Readers" asp-action="Details" asp-route-id="@loan.ReaderId">@loan.Reader.FullName</a></td>
+                        <td>
+                            @if (loan.Book.IsArchived)
+                            {
+                                @loan.Book.Title
+                            }
+                            else
+                            {
+                                <a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.Book.Title</a>
+                            }
+                        </td>
+                        <td>
+                            @if (loan.Reader.IsArchived)
+                            {
+                                @loan.Reader.FullName
+                            }
+                            else
+                            {
+                                <a asp-controller="Readers" asp-action="Details" asp-route-id="@loan.ReaderId">@loan.Reader.FullName</a>
+                            }
+                        </td>
                         <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td><td>@loan.DueDate.ToString("dd.MM.yyyy")</td>
                         <td>
                             @if (loan.ReturnDate is DateTime returned)

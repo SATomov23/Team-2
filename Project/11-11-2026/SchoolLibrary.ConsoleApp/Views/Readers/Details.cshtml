@@ -30,7 +30,16 @@
                         @foreach (var loan in items)
                         {
                             <tr>
-                                <td><a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.Book.Title</a></td>
+                                <td>
+                                    @if (loan.Book.IsArchived)
+                                    {
+                                        @loan.Book.Title
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.Book.Title</a>
+                                    }
+                                </td>
                                 <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td>
                                 <td>
                                     @((loan.ReturnDate ?? loan.DueDate).ToString("dd.MM.yyyy"))

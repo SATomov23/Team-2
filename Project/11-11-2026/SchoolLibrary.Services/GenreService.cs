@@ -7,7 +7,7 @@ namespace SchoolLibrary.Services;
 public class GenreService(ILibraryRepository repository)
 {
     public IReadOnlyList<Genre> GetAllGenres() =>
-        repository.Genres.Include(g => g.Books).OrderBy(g => g.Name).ToList();
+        repository.Genres.Include(g => g.Books.Where(book => !book.IsArchived)).OrderBy(g => g.Name).ToList();
 
     public Genre? GetGenre(int id) => repository.Genres.SingleOrDefault(g => g.Id == id);
 
@@ -37,7 +37,7 @@ public class GenreService(ILibraryRepository repository)
         {
             var genre = FindGenre(id);
             if (repository.Books.Any(b => b.GenreId == id))
-                throw new InvalidOperationException("Не може да се изтрие жанр с книги.");
+                throw new InvalidOperationException("Не може да се изтрие жанр, свързан с книги или архивирани заглавия.");
 
             repository.Remove(genre);
         });

@@ -13,7 +13,8 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
     public IReadOnlyList<Book> GetAllBooks() => SearchBooks(null);
 
     public Book? GetBook(int id) =>
-        repository.Books.Include(b => b.Genre).Include(b => b.Loans).SingleOrDefault(b => b.Id == id);
+        repository.Books.Include(b => b.Genre).Include(b => b.Loans)
+            .SingleOrDefault(b => b.Id == id && !b.IsArchived);
 
     public IReadOnlyList<Book> SearchBooks(string? query) =>
         Search(query).Include(b => b.Genre).OrderBy(b => b.Title).ThenBy(b => b.Id).ToList();
@@ -56,7 +57,7 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
 
     private IQueryable<Book> Search(string? query)
     {
-        var books = repository.Books;
+        var books = repository.Books.Where(book => !book.IsArchived);
         if (!string.IsNullOrWhiteSpace(query))
         {
             string term = query.Trim().ToUpper();
@@ -102,12 +103,16 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
             if (ActiveLoans(id) > 0)
                 throw new InvalidOperationException("Не може да се изтрие книга с активно заемане.");
 
-            repository.Remove(book);
+            if (repository.Loans.Any(loan => loan.BookId == id))
+                book.IsArchived = true;
+            else
+                repository.Remove(book);
         });
     }
 
     private Book FindBook(int id) =>
-        repository.Books.SingleOrDefault(b => b.Id == id) ?? throw new KeyNotFoundException("Книгата не е намерена.");
+        repository.Books.SingleOrDefault(b => b.Id == id && !b.IsArchived)
+            ?? throw new KeyNotFoundException("Книгата не е намерена.");
 
     private int ActiveLoans(int id) =>
         repository.Loans.Count(l => l.BookId == id && l.ReturnDate == null);

@@ -10,10 +10,10 @@ public record ReaderProfile(Reader Reader, IReadOnlyList<Loan> ActiveLoans, IRea
 public class ReaderService(ILibraryRepository repository)
 {
     public IReadOnlyList<Reader> GetAllReaders() =>
-        repository.Readers.Include(r => r.Loans).OrderBy(r => r.Grade)
+        repository.Readers.Where(r => !r.IsArchived).Include(r => r.Loans).OrderBy(r => r.Grade)
             .ThenBy(r => r.LastName).ThenBy(r => r.FirstName).ThenBy(r => r.Id).ToList();
 
-    public Reader? GetReader(int id) => repository.Readers.SingleOrDefault(r => r.Id == id);
+    public Reader? GetReader(int id) => repository.Readers.SingleOrDefault(r => r.Id == id && !r.IsArchived);
 
     public ReaderProfile GetProfile(int id)
     {
@@ -51,7 +51,10 @@ public class ReaderService(ILibraryRepository repository)
             if (repository.Loans.Any(l => l.ReaderId == id && l.ReturnDate == null))
                 throw new InvalidOperationException("Не може да се изтрие читател с невърнати книги.");
 
-            repository.Remove(reader);
+            if (repository.Loans.Any(loan => loan.ReaderId == id))
+                reader.IsArchived = true;
+            else
+                repository.Remove(reader);
         });
     }
 
