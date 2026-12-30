@@ -32,7 +32,7 @@ public class EfBookRepository : IBookRepository
             query = query.Where(book => book.Loans.Count(loan => loan.ReturnDate == null) < book.TotalCopies);
         }
 
-        var sorted = filter.Sort switch
+        var sorted = filter.Sort?.Trim().ToLowerInvariant() switch
         {
             "author" => query.OrderBy(book => book.Author).ThenBy(book => book.Title),
             "year" => query.OrderByDescending(book => book.Year).ThenBy(book => book.Title),
