@@ -6,8 +6,8 @@
 <form asp-action="Create" method="post" class="panel editor">
     <div asp-validation-summary="All"></div>
     <label asp-for="BookId"></label>
-    <select asp-for="BookId" asp-items="@(ViewData["Books"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)"><option value="">Изберете книга</option></select>
+    <select asp-for="BookId" asp-items="@(ViewData["Books"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)"><option value="0">Изберете книга</option></select>
     <label asp-for="ReaderId"></label>
-    <select asp-for="ReaderId" asp-items="@(ViewData["Readers"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)"><option value="">Изберете читател</option></select>
+    <select asp-for="ReaderId" asp-items="@(ViewData["Readers"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)"><option value="0">Изберете читател</option></select>
     <div class="actions"><button type="submit">Заеми</button><a asp-action="Index">Отказ</a></div>
 </form>

@@ -8,8 +8,12 @@ namespace SchoolLibrary.ConsoleApp.Controllers;
 
 public class LoansController(LoanService loans, CatalogService catalog, ReaderService readers) : AppController
 {
-    public IActionResult Index(LoanFilter filter = LoanFilter.Active) =>
-        View(new LoansPage(filter, loans.GetLoans(filter)));
+    public IActionResult Index(LoanFilter filter = LoanFilter.Active)
+    {
+        if (!Enum.IsDefined(filter))
+            filter = LoanFilter.Active;
+        return View(new LoansPage(filter, loans.GetLoans(filter)));
+    }
 
     public IActionResult Create(int bookId) => ShowForm(new LoanForm { BookId = bookId });
 

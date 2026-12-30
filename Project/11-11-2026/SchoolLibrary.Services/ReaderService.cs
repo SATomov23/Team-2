@@ -68,7 +68,7 @@ public class ReaderService(ILibraryRepository repository)
         grade = Validation.Required(grade, "Класът", 5);
         email = string.IsNullOrWhiteSpace(email) ? null : email.Trim();
         if (email != null && (email.Length > 256 || !new EmailAddressAttribute().IsValid(email)))
-            throw new ArgumentException("Невалиден имейл адрес.", nameof(email));
+            throw new ArgumentException("Невалиден имейл адрес.");
 
         reader.FirstName = firstName;
         reader.LastName = lastName;

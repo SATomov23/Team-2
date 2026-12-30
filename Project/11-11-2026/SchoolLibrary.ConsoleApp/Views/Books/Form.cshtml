@@ -13,7 +13,7 @@
     <label asp-for="TotalCopies"></label><input asp-for="TotalCopies" min="1" />
     <label asp-for="GenreId"></label>
     <select asp-for="GenreId" asp-items="@(ViewData["Genres"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
-        <option value="">Изберете жанр</option>
+        <option value="0">Изберете жанр</option>
     </select>
     <div class="actions"><button type="submit">Запази</button><a asp-action="Index">Отказ</a></div>
 </form>

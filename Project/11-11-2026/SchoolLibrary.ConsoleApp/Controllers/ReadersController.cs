@@ -50,7 +50,9 @@ public class ReadersController(ReaderService readers) : AppController
         catch (Exception error) when (IsOperationError(error))
         {
             Notify(error.Message, error: true);
-            return RedirectToAction(nameof(Details), new { id });
+            return error is KeyNotFoundException
+                ? RedirectToAction(nameof(Index))
+                : RedirectToAction(nameof(Details), new { id });
         }
     }
 

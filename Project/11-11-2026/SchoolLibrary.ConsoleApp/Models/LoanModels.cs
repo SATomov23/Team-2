@@ -8,9 +8,9 @@ public record LoansPage(LoanFilter Filter, IReadOnlyList<LoanListItem> Items);
 
 public class LoanForm
 {
-    [Display(Name = "Книга"), Range(1, int.MaxValue, ErrorMessage = "Изберете книга.")]
+    [Display(Name = "Книга"), Required(ErrorMessage = "Изберете книга."), Range(1, int.MaxValue, ErrorMessage = "Изберете книга.")]
     public int BookId { get; set; }
 
-    [Display(Name = "Читател"), Range(1, int.MaxValue, ErrorMessage = "Изберете читател.")]
+    [Display(Name = "Читател"), Required(ErrorMessage = "Изберете читател."), Range(1, int.MaxValue, ErrorMessage = "Изберете читател.")]
     public int ReaderId { get; set; }
 }

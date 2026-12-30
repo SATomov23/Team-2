@@ -122,11 +122,11 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
         title = Validation.Required(title, "Заглавието", 200);
         author = Validation.Required(author, "Името на автора", 100);
         if (year < 1450 || year > DateTime.Today.Year)
-            throw new ArgumentOutOfRangeException(nameof(year), "Невалидна година.");
+            throw new ArgumentOutOfRangeException(null, "Невалидна година.");
         if (totalCopies < 1)
-            throw new ArgumentOutOfRangeException(nameof(totalCopies), "Необходимо е поне едно копие.");
+            throw new ArgumentOutOfRangeException(null, "Необходимо е поне едно копие.");
         if (!repository.Genres.Any(g => g.Id == genreId))
-            throw new ArgumentException("Изберете съществуващ жанр.", nameof(genreId));
+            throw new ArgumentException("Изберете съществуващ жанр.");
 
         book.Title = title;
         book.Author = author;
