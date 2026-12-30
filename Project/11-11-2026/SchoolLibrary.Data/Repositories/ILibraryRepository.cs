@@ -1,6 +1,6 @@
 using SchoolLibrary.Data.Models;
 
-namespace SchoolLibrary.Services;
+namespace SchoolLibrary.Data.Repositories;
 
 public interface ILibraryRepository
 {

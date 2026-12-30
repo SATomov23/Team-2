@@ -1,21 +1,15 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SchoolLibrary.Data;
-using SchoolLibrary.Data.Repositories;
-using SchoolLibrary.Services;
 using Microsoft.AspNetCore.Mvc;
+using SchoolLibrary.Data;
+using SchoolLibrary.Services;
  
 var builder = WebApplication.CreateBuilder(args);
  
 builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
  
-builder.Services.AddDbContext<LibraryDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("Library")));
+builder.Services.AddLibraryData(builder.Configuration.GetConnectionString("Library")
+    ?? throw new InvalidOperationException("Липсва настройката за връзка Library."));
 builder.Services.AddLibraryServices();
-builder.Services.AddScoped<IBookRepository, EfBookRepository>();
-builder.Services.AddScoped<IStatsRepository, EfStatsRepository>();
-builder.Services.AddScoped<CatalogService>();
  
 var app = builder.Build();
 app.UseStaticFiles();
