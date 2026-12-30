@@ -40,7 +40,7 @@ public class EfStatsRepository(LibraryDbContext context) : IStatsRepository
         return new DashboardStats
         {
             TotalBooks = context.Books.Count(book => !book.IsArchived),
-            TotalCopies = context.Books.Where(book => !book.IsArchived).Sum(book => book.TotalCopies),
+            TotalCopies = context.Books.Where(book => !book.IsArchived).Sum(book => (long)book.TotalCopies),
             TotalReaders = context.Readers.Count(reader => !reader.IsArchived),
             ActiveLoans = activeLoans.Count(),
             OverdueLoans = activeLoans.Count(loan => loan.DueDate < date),

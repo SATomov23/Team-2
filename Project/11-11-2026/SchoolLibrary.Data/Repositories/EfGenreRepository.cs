@@ -7,12 +7,12 @@ public class EfGenreRepository(LibraryDbContext context) : IGenreRepository
 {
     public List<Genre> GetAll() => context.Genres
         .AsNoTracking()
-        .Include(genre => genre.Books)
+        .Include(genre => genre.Books.Where(book => !book.IsArchived))
         .OrderBy(genre => genre.Name)
         .ToList();
 
     public Genre? GetById(int id) => context.Genres
-        .Include(genre => genre.Books)
+        .Include(genre => genre.Books.Where(book => !book.IsArchived))
         .FirstOrDefault(genre => genre.Id == id);
 
     public bool NameExists(string name, int? exceptId = null) =>
