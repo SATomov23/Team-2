@@ -1,0 +1,62 @@
+@model DashboardStats
+@{
+    ViewData["Title"] = "Табло";
+}
+<div class="hero">
+    <div>
+        <h1>Табло на библиотеката</h1>
+        <p>Каталог, читатели и срокове за връщане на едно място.</p>
+        <div class="actions">
+            <a class="button" asp-controller="Books" asp-action="Index">Към каталога</a>
+            <a class="button secondary" asp-controller="Loans" asp-action="Create">Ново заемане</a>
+        </div>
+    </div>
+</div>
+<div class="metrics">
+    <a class="metric" asp-controller="Books" asp-action="Index"><span>Заглавия</span><strong>@Model.TotalBooks</strong><small>@Model.TotalCopies копия</small></a>
+    <a class="metric" asp-controller="Readers" asp-action="Index"><span>Читатели</span><strong>@Model.TotalReaders</strong></a>
+    <a class="metric" asp-controller="Loans" asp-action="Index" asp-route-filter="Active"><span>Активни заемания</span><strong>@Model.ActiveLoans</strong></a>
+    <a class="metric overdue" asp-controller="Loans" asp-action="Index" asp-route-filter="Overdue"><span>Просрочени</span><strong>@Model.OverdueLoans</strong></a>
+</div>
+<div class="split">
+    @foreach (var (title, items) in new[] { ("Най-заемани книги", Model.TopBooks), ("Най-активни читатели", Model.TopReaders) })
+    {
+        <section class="panel">
+            <h2>@title</h2>
+            @if (items.Count == 0)
+            {
+                <p class="muted">Все още няма заемания.</p>
+            }
+            else
+            {
+                <ol class="ranking">
+                    @foreach (var item in items)
+                    {
+                        <li><span>@item.Name</span><strong>@item.Count</strong></li>
+                    }
+                </ol>
+            }
+        </section>
+    }
+</div>
+<section class="panel">
+    <h2>Срок през следващите @CatalogService.DueSoonDays дни</h2>
+    @if (Model.DueSoonLoans.Count == 0)
+    {
+        <p class="muted">Няма книги с близък срок.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Книга</th><th>Читател</th><th>Срок</th></tr></thead>
+                <tbody>
+                    @foreach (var loan in Model.DueSoonLoans)
+                    {
+                        <tr><td>@loan.Book.Title</td><td>@loan.Reader.FullName · @loan.Reader.Grade</td><td>@loan.DueDate.ToString("dd.MM.yyyy")</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

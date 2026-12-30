@@ -1,0 +1,16 @@
+@model bool
+@{
+    ViewData["Title"] = Model ? "Базата данни е недостъпна" : "Възникна грешка";
+}
+<section class="panel">
+    <h1>@ViewData["Title"]</h1>
+    @if (Model)
+    {
+        <p>Провери връзката към SQL Server и дали миграциите са приложени. След това опитай отново.</p>
+    }
+    else
+    {
+        <p>Страницата не може да се зареди в момента. Опитай отново след малко.</p>
+    }
+    <a class="button" asp-controller="Home" asp-action="Index">Към таблото</a>
+</section>

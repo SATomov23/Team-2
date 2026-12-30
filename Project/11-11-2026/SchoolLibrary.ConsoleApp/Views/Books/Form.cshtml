@@ -1,0 +1,19 @@
+@model BookForm
+@{
+    var id = ViewData["BookId"] as int?;
+    var action = id.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = id.HasValue ? "Редактиране на книга" : "Добавяне на книга";
+}
+<h1>@ViewData["Title"]</h1>
+<form class="panel editor" asp-action="@action" asp-route-id="@id" method="post">
+    <div asp-validation-summary="All"></div>
+    <label asp-for="Title"></label><input asp-for="Title" maxlength="200" />
+    <label asp-for="Author"></label><input asp-for="Author" maxlength="100" />
+    <label asp-for="Year"></label><input asp-for="Year" min="1450" max="@DateTime.Today.Year" />
+    <label asp-for="TotalCopies"></label><input asp-for="TotalCopies" min="1" />
+    <label asp-for="GenreId"></label>
+    <select asp-for="GenreId" asp-items="@(ViewData["Genres"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
+        <option value="0">Изберете жанр</option>
+    </select>
+    <div class="actions"><button type="submit">Запази</button><a asp-action="Index">Отказ</a></div>
+</form>

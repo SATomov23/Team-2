@@ -1,0 +1,12 @@
+@model GenreForm
+@{
+    var id = ViewData["ItemId"] as int?;
+    var action = id.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = id.HasValue ? "Преименуване на жанр" : "Добавяне на жанр";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="@action" asp-route-id="@id" method="post" class="panel editor">
+    <div asp-validation-summary="All"></div>
+    <label asp-for="Name"></label><input asp-for="Name" maxlength="50" />
+    <div class="actions"><button type="submit">Запази</button><a asp-action="Index">Отказ</a></div>
+</form>

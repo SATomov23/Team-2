@@ -1,14 +1,24 @@
-@model Book
+@model BookDetails
 @{
-    ViewData["Title"] = Model.Title;
+    ViewData["Title"] = Model.Book.Title;
 }
-
-<div class="details">
-    <h2>@Model.Title</h2>
-    <p class="author">@Model.Author</p>
-    <p>№ @Model.Id</p>
-    <p class="@(Model.IsBorrowed ? "taken" : "free")">
-        @(Model.IsBorrowed ? "Заета" : "Налична")
-    </p>
-    <a class="add-link" asp-action="Index">← Назад към списъка</a>
-</div>
+<a asp-action="Index">← Каталог</a>
+<div class="page-heading"><h1>@Model.Book.Title</h1></div>
+<section class="panel">
+    <dl>
+        <dt>Автор</dt><dd>@Model.Book.Author</dd>
+        <dt>Жанр</dt><dd>@Model.Book.Genre.Name</dd>
+        <dt>Година</dt><dd>@Model.Book.Year</dd>
+        <dt>Наличност</dt><dd><span class="badge @(Model.AvailableCopies > 0 ? "available" : "unavailable")">@Model.AvailableCopies от @Model.Book.TotalCopies</span></dd>
+    </dl>
+    <div class="actions">
+        @if (Model.AvailableCopies > 0)
+        {
+            <a class="button" asp-controller="Loans" asp-action="Create" asp-route-bookId="@Model.Book.Id">Заеми</a>
+        }
+        <a class="button secondary" asp-action="Edit" asp-route-id="@Model.Book.Id">Редактирай</a>
+        <form asp-action="Delete" asp-route-id="@Model.Book.Id" method="post" onsubmit="return confirm('Да изтрия ли книгата?')">
+            <button type="submit" class="danger">Изтрий</button>
+        </form>
+    </div>
+</section>

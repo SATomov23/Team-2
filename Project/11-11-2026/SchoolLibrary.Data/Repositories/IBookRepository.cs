@@ -1,10 +1,13 @@
+﻿using SchoolLibrary.Data.Models;
+
 namespace SchoolLibrary.Data.Repositories;
-using SchoolLibrary.Data.Models;
-using System.Collections.Generic;
 
 public interface IBookRepository
 {
-    IReadOnlyList<Book> GetAll();
+    List<BookListItem> GetList(BookFilter filter);
     Book? GetById(int id);
     void Add(Book book);
+    void Update(Book book);
+    void Delete(Book book);
+    int CountActiveLoans(int bookId);
 }
