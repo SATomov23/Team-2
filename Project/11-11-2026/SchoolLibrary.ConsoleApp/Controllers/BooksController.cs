@@ -1,65 +1,82 @@
-namespace SchoolLibrary.ConsoleApp.Controllers;
-using SchoolLibrary.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using SchoolLibrary.ConsoleApp.Models;
+using SchoolLibrary.Data.Models;
+using SchoolLibrary.Services;
 
-public class BooksController : Controller
+namespace SchoolLibrary.ConsoleApp.Controllers;
+
+public class BooksController(BookService books, GenreService genres, CatalogService catalog) : AppController
 {
-    private readonly BookService _service;
+    public IActionResult Index(BookFilter filter) =>
+        View(new CatalogPage(filter, catalog.GetBooks(filter), genres.GetAllGenres()));
 
-    public BooksController(BookService service)
-    {
-        _service = service;
-    }
-
-    // GET /Books?search=текст → списък (с търсене)
-    public IActionResult Index(string? search)
-    {
-        ViewData["Search"] = search;
-        var books = _service.SearchBooks(search);
-        return View(books);
-    }
-
-    // GET /Books/Details/2 → една книга
     public IActionResult Details(int id)
     {
-        var book = _service.GetBook(id);
-        if (book == null)
+        var book = books.GetBook(id);
+        return book is null ? NotFound() : View(new BookDetails(book, books.GetAvailableCopies(id)));
+    }
+
+    public IActionResult Create() => ShowForm(new BookForm());
+
+    [HttpPost]
+    public IActionResult Create(BookForm form) => Save(form);
+
+    public IActionResult Edit(int id)
+    {
+        var book = books.GetBook(id);
+        return book is null ? NotFound() : ShowForm(new BookForm
         {
-            return NotFound();
+            Title = book.Title, Author = book.Author, Year = book.Year,
+            TotalCopies = book.TotalCopies, GenreId = book.GenreId
+        }, id);
+    }
+
+    [HttpPost]
+    public IActionResult Edit(int id, BookForm form) => Save(form, id);
+
+    [HttpPost]
+    public IActionResult Delete(int id)
+    {
+        try
+        {
+            books.DeleteBook(id);
+            Notify("Книгата е изтрита.");
+            return RedirectToAction(nameof(Index));
         }
-        return View(book);
+        catch (Exception error) when (IsOperationError(error))
+        {
+            Notify(error.Message, error: true);
+            return RedirectToAction(nameof(Details), new { id });
+        }
     }
 
-    // GET /Books/Create → показва формата
-    public IActionResult Create()
+    private IActionResult Save(BookForm form, int? id = null)
     {
-        return View();
+        if (!ModelState.IsValid)
+            return ShowForm(form, id);
+
+        try
+        {
+            if (id is int bookId)
+                books.UpdateBook(bookId, form.Title, form.Author, form.Year, form.TotalCopies, form.GenreId);
+            else
+                id = books.AddBook(form.Title, form.Author, form.Year, form.TotalCopies, form.GenreId).Id;
+
+            Notify("Книгата е запазена.");
+            return RedirectToAction(nameof(Details), new { id });
+        }
+        catch (Exception error) when (IsOperationError(error))
+        {
+            ModelState.AddModelError("", error.Message);
+            return ShowForm(form, id);
+        }
     }
 
-    // POST /Books/Create → добавя книгата
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Create(string title, string author)
+    private ViewResult ShowForm(BookForm form, int? id = null)
     {
-        TempData["Message"] = _service.AddBook(title, author);
-        return RedirectToAction(nameof(Index));
-    }
-
-    // POST /Books/Borrow/2 → заемане
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Borrow(int id)
-    {
-        TempData["Message"] = _service.BorrowBook(id);
-        return RedirectToAction(nameof(Index));
-    }
-
-    // POST /Books/Return/2 → връщане
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Return(int id)
-    {
-        TempData["Message"] = _service.ReturnBook(id);
-        return RedirectToAction(nameof(Index));
+        ViewData["BookId"] = id;
+        ViewData["Genres"] = new SelectList(genres.GetAllGenres(), "Id", "Name", form.GenreId);
+        return View("Form", form);
     }
 }

@@ -1,0 +1,56 @@
+@model LoansPage
+@{
+    ViewData["Title"] = "Заемания";
+    var filters = new[] { (LoanFilter.Active, "Активни"), (LoanFilter.Overdue, "Просрочени"), (LoanFilter.All, "Всички") };
+}
+<div class="page-heading"><h1>Заемания</h1><a class="button" asp-action="Create">Ново заемане</a></div>
+<div class="actions filter-links">
+    @foreach (var (filter, name) in filters)
+    {
+        <a class="button @(filter == Model.Filter ? "" : "secondary")" asp-action="Index" asp-route-filter="@filter">@name</a>
+    }
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Книга</th><th>Читател</th><th>Заета на</th><th>Срок</th><th>Състояние</th><th>Действие</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    var loan = item.Loan;
+                    <tr>
+                        <td><a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.Book.Title</a></td>
+                        <td><a asp-controller="Readers" asp-action="Details" asp-route-id="@loan.ReaderId">@loan.Reader.FullName</a></td>
+                        <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td><td>@loan.DueDate.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @if (loan.ReturnDate is DateTime returned)
+                            {
+                                <span class="badge">Върната @returned.ToString("dd.MM.yyyy")</span>
+                            }
+                            else if (item.DaysOverdue > 0)
+                            {
+                                <span class="badge unavailable">Закъснение @item.DaysOverdue дни</span>
+                            }
+                            else
+                            {
+                                <span class="badge available">Активно</span>
+                            }
+                        </td>
+                        <td>
+                            @if (loan.ReturnDate == null)
+                            {
+                                <form asp-action="Return" asp-route-id="@loan.Id" method="post">
+                                    <button type="submit" class="secondary">Върни</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.Items.Count == 0)
+                {
+                    <tr><td colspan="6" class="muted">Няма заемания по този филтър.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

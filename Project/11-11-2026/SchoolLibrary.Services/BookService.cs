@@ -115,7 +115,7 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
     {
         title = Validation.Required(title, "Заглавието", 200);
         author = Validation.Required(author, "Името на автора", 100);
-        if (year < 1 || year > DateTime.Today.Year)
+        if (year < 1450 || year > DateTime.Today.Year)
             throw new ArgumentOutOfRangeException(nameof(year), "Невалидна година.");
         if (totalCopies < 1)
             throw new ArgumentOutOfRangeException(nameof(totalCopies), "Необходимо е поне едно копие.");

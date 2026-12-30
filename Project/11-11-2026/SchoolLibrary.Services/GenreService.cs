@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using SchoolLibrary.Data.Models;
 
 namespace SchoolLibrary.Services;
@@ -5,7 +6,7 @@ namespace SchoolLibrary.Services;
 public class GenreService(ILibraryRepository repository)
 {
     public IReadOnlyList<Genre> GetAllGenres() =>
-        repository.Genres.OrderBy(g => g.Name).ToList();
+        repository.Genres.Include(g => g.Books).OrderBy(g => g.Name).ToList();
 
     public Genre? GetGenre(int id) => repository.Genres.SingleOrDefault(g => g.Id == id);
 

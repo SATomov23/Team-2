@@ -1,0 +1,15 @@
+@model ReaderForm
+@{
+    var id = ViewData["ItemId"] as int?;
+    var action = id.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = id.HasValue ? "Редактиране на читател" : "Добавяне на читател";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="@action" asp-route-id="@id" method="post" class="panel editor">
+    <div asp-validation-summary="All"></div>
+    <label asp-for="FirstName"></label><input asp-for="FirstName" maxlength="50" />
+    <label asp-for="LastName"></label><input asp-for="LastName" maxlength="50" />
+    <label asp-for="Grade"></label><input asp-for="Grade" maxlength="5" />
+    <label asp-for="Email"></label><input asp-for="Email" maxlength="256" />
+    <div class="actions"><button type="submit">Запази</button><a asp-action="Index">Отказ</a></div>
+</form>

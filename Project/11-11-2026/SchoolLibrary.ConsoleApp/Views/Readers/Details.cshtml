@@ -1,0 +1,49 @@
+@model ReaderProfile
+@{
+    ViewData["Title"] = Model.Reader.FullName;
+}
+<a asp-action="Index">← Читатели</a>
+<div class="page-heading">
+    <h1>@Model.Reader.FullName</h1>
+    <div class="actions">
+        <a class="button secondary" asp-action="Edit" asp-route-id="@Model.Reader.Id">Редактирай</a>
+        <form asp-action="Delete" asp-route-id="@Model.Reader.Id" method="post" onsubmit="return confirm('Да изтрия ли читателя?')">
+            <button type="submit" class="danger">Изтрий</button>
+        </form>
+    </div>
+</div>
+<p>Клас @Model.Reader.Grade · Имейл @(Model.Reader.Email ?? "—")</p>
+@foreach (var (title, items, history) in new[] { ("Книги в момента", Model.ActiveLoans, false), ("История", Model.History, true) })
+{
+    <section class="panel">
+        <h2>@title</h2>
+        @if (items.Count == 0)
+        {
+            <p class="muted">@(history ? "Няма върнати книги." : "Няма заети книги.")</p>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Книга</th><th>Заета на</th><th>@(history ? "Върната на" : "Срок")</th></tr></thead>
+                    <tbody>
+                        @foreach (var loan in items)
+                        {
+                            <tr>
+                                <td><a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.Book.Title</a></td>
+                                <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td>
+                                <td>
+                                    @((loan.ReturnDate ?? loan.DueDate).ToString("dd.MM.yyyy"))
+                                    @if (!history && loan.DueDate < DateTime.Today)
+                                    {
+                                        <span class="badge unavailable">Просрочена</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}

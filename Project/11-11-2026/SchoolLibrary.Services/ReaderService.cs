@@ -9,7 +9,8 @@ public record ReaderProfile(Reader Reader, IReadOnlyList<Loan> ActiveLoans, IRea
 public class ReaderService(ILibraryRepository repository)
 {
     public IReadOnlyList<Reader> GetAllReaders() =>
-        repository.Readers.OrderBy(r => r.LastName).ThenBy(r => r.FirstName).ThenBy(r => r.Id).ToList();
+        repository.Readers.Include(r => r.Loans).OrderBy(r => r.Grade)
+            .ThenBy(r => r.LastName).ThenBy(r => r.FirstName).ThenBy(r => r.Id).ToList();
 
     public Reader? GetReader(int id) => repository.Readers.SingleOrDefault(r => r.Id == id);
 
@@ -24,8 +25,8 @@ public class ReaderService(ILibraryRepository repository)
             .ToList();
 
         return new ReaderProfile(reader,
-            loans.Where(l => l.ReturnDate == null).ToList(),
-            loans.Where(l => l.ReturnDate != null).ToList());
+            loans.Where(l => l.ReturnDate == null).OrderBy(l => l.DueDate).ToList(),
+            loans.Where(l => l.ReturnDate != null).OrderByDescending(l => l.ReturnDate).ToList());
     }
 
     public Reader AddReader(string firstName, string lastName, string grade, string? email = null)
@@ -67,7 +68,7 @@ public class ReaderService(ILibraryRepository repository)
 
         reader.FirstName = firstName;
         reader.LastName = lastName;
-        reader.Grade = grade;
+        reader.Grade = grade.ToUpperInvariant();
         reader.Email = email;
     }
 }

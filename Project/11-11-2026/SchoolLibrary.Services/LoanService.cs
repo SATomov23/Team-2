@@ -3,8 +3,6 @@ using SchoolLibrary.Data.Models;
 
 namespace SchoolLibrary.Services;
 
-public enum LoanFilter { All, Active, Overdue }
-
 public record LoanListItem(Loan Loan, int DaysOverdue);
 
 public class LoanService(ILibraryRepository repository, TimeProvider? clock = null)
