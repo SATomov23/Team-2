@@ -26,7 +26,7 @@ public class ErrorController : Controller
     {
         for (Exception? cause = error; cause is not null; cause = cause.InnerException)
         {
-            if (cause is SqlException { Number: -2 or 2 or 26 or 40 or 53 or 208 or 4060 or 18456 })
+            if (cause is SqlException { Number: -2 or -1 or 2 or 26 or 40 or 50 or 52 or 53 or 207 or 208 or 233 or 4060 or 4064 or 18456 })
                 return true;
         }
 
