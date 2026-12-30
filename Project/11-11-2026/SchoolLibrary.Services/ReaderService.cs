@@ -17,7 +17,7 @@ public class ReaderService(ILibraryRepository repository)
 
     public ReaderProfile GetProfile(int id)
     {
-        var reader = FindReader(id);
+        var reader = GetReader(id) ?? throw new KeyNotFoundException("Читателят не е намерен.");
         var loans = repository.Loans
             .Include(l => l.Book)
             .Where(l => l.ReaderId == id)
@@ -30,49 +30,61 @@ public class ReaderService(ILibraryRepository repository)
             loans.Where(l => l.ReturnDate != null).OrderByDescending(l => l.ReturnDate).ToList());
     }
 
-    public Reader AddReader(string firstName, string lastName, string grade, string? email = null)
-    {
-        var reader = new Reader();
-        SetDetails(reader, firstName, lastName, grade, email);
-        repository.Write(() => repository.Add(reader));
-        return reader;
-    }
+    public OperationResult AddReader(string firstName, string lastName, string grade, string? email = null) =>
+        SaveReader(null, firstName, lastName, grade, email);
 
-    public void UpdateReader(int id, string firstName, string lastName, string grade, string? email = null)
-    {
-        repository.Write(() => SetDetails(FindReader(id), firstName, lastName, grade, email));
-    }
+    public OperationResult UpdateReader(int id, string firstName, string lastName, string grade, string? email = null) =>
+        SaveReader(id, firstName, lastName, grade, email);
 
-    public void DeleteReader(int id)
+    private OperationResult SaveReader(int? id, string firstName, string lastName, string grade, string? email)
     {
-        repository.Write(() =>
+        var error = Validation.RequiredError(firstName, "Името", 50)
+            ?? Validation.RequiredError(lastName, "Фамилията", 50)
+            ?? Validation.RequiredError(grade, "Класът", 5);
+        if (error != null)
+            return OperationResult.Fail(error);
+        email = string.IsNullOrWhiteSpace(email) ? null : email.Trim();
+        if (email != null && (email.Length > 256 || !new EmailAddressAttribute().IsValid(email)))
+            return OperationResult.Fail("Невалиден имейл адрес.");
+
+        Reader? reader = null;
+        return repository.WriteResult(() =>
         {
-            var reader = FindReader(id);
-            if (repository.Loans.Any(l => l.ReaderId == id && l.ReturnDate == null))
-                throw new InvalidOperationException("Не може да се изтрие читател с невърнати книги.");
+            reader = id.HasValue ? GetReader(id.Value) : new Reader();
+            if (reader == null)
+                return OperationResult.Fail("Читателят не е намерен.");
+
+            reader.FirstName = firstName.Trim();
+            reader.LastName = lastName.Trim();
+            reader.Grade = grade.Trim().ToUpperInvariant();
+            reader.Email = email;
+            if (!id.HasValue)
+                repository.Add(reader);
+
+            return OperationResult.Ok("Читателят е запазен.");
+        }, () => reader?.Id);
+    }
+
+    public OperationResult DeleteReader(int id)
+    {
+        return repository.WriteResult(() =>
+        {
+            var reader = GetReader(id);
+            if (reader == null)
+                return OperationResult.Fail("Читателят не е намерен.");
+            int count = repository.Loans.Count(l => l.ReaderId == id && l.ReturnDate == null);
+            if (count > 0)
+            {
+                string books = count == 1 ? "1 невърната книга" : $"{count} невърнати книги";
+                return OperationResult.Fail($"Читателят не може да се изтрие. Има {books}.");
+            }
 
             if (repository.Loans.Any(loan => loan.ReaderId == id))
                 reader.IsArchived = true;
             else
                 repository.Remove(reader);
+
+            return OperationResult.Ok("Читателят е изтрит.");
         });
-    }
-
-    private Reader FindReader(int id) =>
-        GetReader(id) ?? throw new KeyNotFoundException("Читателят не е намерен.");
-
-    private static void SetDetails(Reader reader, string firstName, string lastName, string grade, string? email)
-    {
-        firstName = Validation.Required(firstName, "Името", 50);
-        lastName = Validation.Required(lastName, "Фамилията", 50);
-        grade = Validation.Required(grade, "Класът", 5);
-        email = string.IsNullOrWhiteSpace(email) ? null : email.Trim();
-        if (email != null && (email.Length > 256 || !new EmailAddressAttribute().IsValid(email)))
-            throw new ArgumentException("Невалиден имейл адрес.");
-
-        reader.FirstName = firstName;
-        reader.LastName = lastName;
-        reader.Grade = grade.ToUpperInvariant();
-        reader.Email = email;
     }
 }

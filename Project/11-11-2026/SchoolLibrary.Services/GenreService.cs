@@ -11,48 +11,52 @@ public class GenreService(ILibraryRepository repository)
 
     public Genre? GetGenre(int id) => repository.Genres.SingleOrDefault(g => g.Id == id);
 
-    public Genre AddGenre(string name)
+    public OperationResult AddGenre(string name) => SaveGenre(null, name);
+
+    public OperationResult UpdateGenre(int id, string name) => SaveGenre(id, name);
+
+    private OperationResult SaveGenre(int? id, string name)
     {
-        var genre = new Genre();
-        repository.Write(() =>
+        var error = Validation.RequiredError(name, "Името на жанра", 50);
+        if (error != null)
+            return OperationResult.Fail(error);
+
+        Genre? genre = null;
+        return repository.WriteResult(() =>
         {
-            genre.Name = ValidateName(name);
-            repository.Add(genre);
-        });
-        return genre;
+            genre = id.HasValue ? GetGenre(id.Value) : new Genre();
+            if (genre == null)
+                return OperationResult.Fail("Жанрът не е намерен.");
+            string normalized = name.Trim().ToUpper();
+            if (repository.Genres.Any(g => g.Id != id && g.Name.ToUpper() == normalized))
+                return OperationResult.Fail("Вече има такъв жанр.");
+
+            genre.Name = name.Trim();
+            if (!id.HasValue)
+                repository.Add(genre);
+
+            return OperationResult.Ok("Жанрът е запазен.");
+        }, () => genre?.Id);
     }
 
-    public void UpdateGenre(int id, string name)
+    public OperationResult DeleteGenre(int id)
     {
-        repository.Write(() =>
+        return repository.WriteResult(() =>
         {
-            var genre = FindGenre(id);
-            genre.Name = ValidateName(name, id);
-        });
-    }
+            var genre = GetGenre(id);
+            if (genre == null)
+                return OperationResult.Fail("Жанрът не е намерен.");
 
-    public void DeleteGenre(int id)
-    {
-        repository.Write(() =>
-        {
-            var genre = FindGenre(id);
-            if (repository.Books.Any(b => b.GenreId == id))
-                throw new InvalidOperationException("Не може да се изтрие жанр, свързан с книги или архивирани заглавия.");
+            // Archived books also reference the genre and prevent deletion.
+            int count = repository.Books.Count(b => b.GenreId == id);
+            if (count > 0)
+            {
+                string books = count == 1 ? "1 книга" : $"{count} книги";
+                return OperationResult.Fail($"Жанрът не може да се изтрие. Към него има {books} (включително архивираните).");
+            }
 
             repository.Remove(genre);
+            return OperationResult.Ok("Жанрът е изтрит.");
         });
-    }
-
-    private Genre FindGenre(int id) =>
-        GetGenre(id) ?? throw new KeyNotFoundException("Жанрът не е намерен.");
-
-    private string ValidateName(string name, int? currentId = null)
-    {
-        string text = Validation.Required(name, "Името на жанра", 50);
-        string normalized = text.ToUpper();
-        if (repository.Genres.Any(g => g.Id != currentId && g.Name.ToUpper() == normalized))
-            throw new InvalidOperationException("Вече има такъв жанр.");
-
-        return text;
     }
 }

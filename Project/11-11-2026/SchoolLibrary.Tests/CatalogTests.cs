@@ -12,11 +12,11 @@ public class CatalogTests
     {
         books = new BookService(repository);
         var genres = new GenreService(repository);
-        genres.AddGenre("Science fiction");
-        genres.AddGenre("Mystery");
-        books.AddBook("Dune", "Herbert", 1965, 2, 1);
-        books.AddBook("Foundation", "Asimov", 1951, 1, 1);
-        books.AddBook("The Caves of Steel", "Asimov", 1954, 1, 2);
+        Assert.True(genres.AddGenre("Science fiction").Success);
+        Assert.True(genres.AddGenre("Mystery").Success);
+        Assert.True(books.AddBook("Dune", "Herbert", 1965, 2, 1).Success);
+        Assert.True(books.AddBook("Foundation", "Asimov", 1951, 1, 1).Success);
+        Assert.True(books.AddBook("The Caves of Steel", "Asimov", 1954, 1, 2).Success);
         repository.Add(new Loan { BookId = 1 });
         repository.Add(new Loan { BookId = 1, ReturnDate = DateTime.Today });
         repository.Add(new Loan { BookId = 2 });
@@ -31,7 +31,7 @@ public class CatalogTests
         Assert.Equal(0, book.AvailableCopies);
         Assert.Empty(books.GetCatalog("Asimov", 1, true));
         Assert.Equal(1, Assert.Single(books.GetCatalog("dUn", available: true)).AvailableCopies);
-        Assert.Equal(2, books.SearchBooks("asimov").Count);
+        Assert.Equal(2, books.GetCatalog("asimov").Count);
     }
 
     [Theory]

@@ -6,18 +6,11 @@ namespace SchoolLibrary.Services;
 
 public enum BookSort { Title, Author, Year }
 
-public class BookService(ILibraryRepository repository, LoanService? loanService = null)
+public class BookService(ILibraryRepository repository)
 {
-    private readonly LoanService loans = loanService ?? new LoanService(repository);
-
-    public IReadOnlyList<Book> GetAllBooks() => SearchBooks(null);
-
     public Book? GetBook(int id) =>
         repository.Books.Include(b => b.Genre).Include(b => b.Loans)
             .SingleOrDefault(b => b.Id == id && !b.IsArchived);
-
-    public IReadOnlyList<Book> SearchBooks(string? query) =>
-        Search(query).Include(b => b.Genre).OrderBy(b => b.Title).ThenBy(b => b.Id).ToList();
 
     public IReadOnlyList<BookListItem> GetCatalog(string? query = null, int? genreId = null,
         bool? available = null, BookSort sort = BookSort.Title)
@@ -68,97 +61,72 @@ public class BookService(ILibraryRepository repository, LoanService? loanService
 
     public int GetAvailableCopies(int id)
     {
-        var book = FindBook(id);
+        var book = FindBook(id) ?? throw new KeyNotFoundException("Книгата не е намерена.");
         return book.TotalCopies - ActiveLoans(id);
     }
 
-    public Book AddBook(string title, string author, int year, int totalCopies, int genreId)
+    public OperationResult AddBook(string title, string author, int year, int totalCopies, int genreId) =>
+        SaveBook(null, title, author, year, totalCopies, genreId);
+
+    public OperationResult UpdateBook(int id, string title, string author, int year, int totalCopies, int genreId) =>
+        SaveBook(id, title, author, year, totalCopies, genreId);
+
+    private OperationResult SaveBook(int? id, string title, string author, int year, int totalCopies, int genreId)
     {
-        var book = new Book();
-        repository.Write(() =>
+        var error = Validation.RequiredError(title, "Заглавието", 200)
+            ?? Validation.RequiredError(author, "Името на автора", 100);
+        if (error != null)
+            return OperationResult.Fail(error);
+        if (year < 1450 || year > DateTime.Today.Year)
+            return OperationResult.Fail("Невалидна година.");
+        if (totalCopies < 1)
+            return OperationResult.Fail("Необходимо е поне едно копие.");
+
+        Book? book = null;
+        return repository.WriteResult(() =>
         {
-            SetDetails(book, title, author, year, totalCopies, genreId);
-            repository.Add(book);
-        });
-        return book;
+            book = id.HasValue ? FindBook(id.Value) : new Book();
+            if (book == null)
+                return OperationResult.Fail("Книгата не е намерена.");
+            if (id.HasValue && totalCopies < ActiveLoans(id.Value))
+                return OperationResult.Fail("Броят копия е по-малък от броя заети книги.");
+            if (!repository.Genres.Any(g => g.Id == genreId))
+                return OperationResult.Fail("Изберете съществуващ жанр.");
+
+            book.Title = title.Trim();
+            book.Author = author.Trim();
+            book.Year = year;
+            book.TotalCopies = totalCopies;
+            book.GenreId = genreId;
+            if (!id.HasValue)
+                repository.Add(book);
+
+            return OperationResult.Ok("Книгата е запазена.");
+        }, () => book?.Id);
     }
 
-    public void UpdateBook(int id, string title, string author, int year, int totalCopies, int genreId)
+    public OperationResult DeleteBook(int id)
     {
-        repository.Write(() =>
+        return repository.WriteResult(() =>
         {
             var book = FindBook(id);
-            if (totalCopies < ActiveLoans(id))
-                throw new InvalidOperationException("Броят копия е по-малък от броя заети книги.");
-
-            SetDetails(book, title, author, year, totalCopies, genreId);
-        });
-    }
-
-    public void DeleteBook(int id)
-    {
-        repository.Write(() =>
-        {
-            var book = FindBook(id);
+            if (book == null)
+                return OperationResult.Fail("Книгата не е намерена.");
             if (ActiveLoans(id) > 0)
-                throw new InvalidOperationException("Не може да се изтрие книга с активно заемане.");
+                return OperationResult.Fail("Не може да се изтрие книга с активно заемане.");
 
             if (repository.Loans.Any(loan => loan.BookId == id))
                 book.IsArchived = true;
             else
                 repository.Remove(book);
+
+            return OperationResult.Ok("Книгата е изтрита.");
         });
     }
 
-    private Book FindBook(int id) =>
-        repository.Books.SingleOrDefault(b => b.Id == id && !b.IsArchived)
-            ?? throw new KeyNotFoundException("Книгата не е намерена.");
+    private Book? FindBook(int id) =>
+        repository.Books.SingleOrDefault(b => b.Id == id && !b.IsArchived);
 
     private int ActiveLoans(int id) =>
         repository.Loans.Count(l => l.BookId == id && l.ReturnDate == null);
-
-    private void SetDetails(Book book, string title, string author, int year, int totalCopies, int genreId)
-    {
-        title = Validation.Required(title, "Заглавието", 200);
-        author = Validation.Required(author, "Името на автора", 100);
-        if (year < 1450 || year > DateTime.Today.Year)
-            throw new ArgumentOutOfRangeException(null, "Невалидна година.");
-        if (totalCopies < 1)
-            throw new ArgumentOutOfRangeException(null, "Необходимо е поне едно копие.");
-        if (!repository.Genres.Any(g => g.Id == genreId))
-            throw new ArgumentException("Изберете съществуващ жанр.");
-
-        book.Title = title;
-        book.Author = author;
-        book.Year = year;
-        book.TotalCopies = totalCopies;
-        book.GenreId = genreId;
-    }
-
-    // The original form only sends title and author. Never invent missing catalog data.
-    public string AddBook(string title, string author) =>
-        "Попълнете също година, брой копия и жанр.";
-
-    // The original controller submits a book ID without a reader or loan ID.
-    public string BorrowBook(int id, int? readerId = null)
-    {
-        if (readerId == null)
-            return "Изберете читател за заемането.";
-
-        loans.BorrowBook(id, readerId.Value);
-        return "Книгата е заета успешно.";
-    }
-
-    public string ReturnBook(int id)
-    {
-        var activeIds = repository.Loans.Where(l => l.BookId == id && l.ReturnDate == null)
-            .Select(l => l.Id).Take(2).ToList();
-        if (activeIds.Count == 0)
-            return "Книгата не е заета.";
-        if (activeIds.Count > 1)
-            return "Изберете конкретно заемане за връщане.";
-
-        loans.ReturnBook(activeIds[0]);
-        return "Книгата е върната успешно.";
-    }
 }

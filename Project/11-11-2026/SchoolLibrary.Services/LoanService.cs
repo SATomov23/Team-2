@@ -8,53 +8,56 @@ public record LoanListItem(Loan Loan, int DaysOverdue);
 
 public class LoanService(ILibraryRepository repository, TimeProvider? clock = null)
 {
-    private const int LoanPeriodDays = 14;
-    private const int MaxActiveLoans = 3;
+    public const int LoanDays = 14;
+    public const int MaxActiveLoans = 3;
     private DateTime Today => (clock ?? TimeProvider.System).GetLocalNow().Date;
 
-    public Loan BorrowBook(int bookId, int readerId)
+    public OperationResult BorrowBook(int bookId, int readerId)
     {
         var loan = new Loan { BookId = bookId, ReaderId = readerId };
-        repository.Write(() =>
+        return repository.WriteResult(() =>
         {
             var today = Today;
-            var book = repository.Books.SingleOrDefault(b => b.Id == bookId && !b.IsArchived)
-                ?? throw new KeyNotFoundException("Книгата не е намерена.");
+            var book = repository.Books.SingleOrDefault(b => b.Id == bookId && !b.IsArchived);
+            if (book == null)
+                return OperationResult.Fail("Книгата не е намерена.");
             if (!repository.Readers.Any(r => r.Id == readerId && !r.IsArchived))
-                throw new KeyNotFoundException("Читателят не е намерен.");
+                return OperationResult.Fail("Читателят не е намерен.");
 
             var active = repository.Loans.Where(l => l.ReturnDate == null);
             if (active.Count(l => l.BookId == bookId) >= book.TotalCopies)
-                throw new InvalidOperationException("Няма свободно копие.");
+                return OperationResult.Fail("Няма свободно копие.");
 
             var current = active.Where(l => l.ReaderId == readerId);
             if (current.Count() >= MaxActiveLoans)
-                throw new InvalidOperationException("Читателят вече има три активни заемания.");
+                return OperationResult.Fail($"Читателят вече има {MaxActiveLoans} активни заемания.");
             if (current.Any(l => l.DueDate < today))
-                throw new InvalidOperationException("Читателят има просрочена книга.");
+                return OperationResult.Fail("Читателят има просрочена книга.");
 
             string title = book.Title.ToUpper();
             var borrowedBooks = current.Join(repository.Books, l => l.BookId, b => b.Id, (l, b) => b);
             if (borrowedBooks.Any(b => b.Title.ToUpper() == title))
-                throw new InvalidOperationException("Читателят вече е заел това заглавие.");
+                return OperationResult.Fail("Читателят вече е заел това заглавие.");
 
             loan.LoanDate = today;
-            loan.DueDate = today.AddDays(LoanPeriodDays);
+            loan.DueDate = today.AddDays(LoanDays);
             repository.Add(loan);
-        });
-        return loan;
+            return OperationResult.Ok("Заемането е записано.", dueDate: loan.DueDate);
+        }, () => loan.Id);
     }
 
-    public void ReturnBook(int loanId)
+    public OperationResult ReturnBook(int loanId)
     {
-        repository.Write(() =>
+        return repository.WriteResult(() =>
         {
-            var loan = repository.Loans.SingleOrDefault(l => l.Id == loanId)
-                ?? throw new KeyNotFoundException("Заемането не е намерено.");
+            var loan = repository.Loans.SingleOrDefault(l => l.Id == loanId);
+            if (loan == null)
+                return OperationResult.Fail("Заемането не е намерено.");
             if (loan.ReturnDate != null)
-                throw new InvalidOperationException("Книгата вече е върната.");
+                return OperationResult.Fail("Книгата вече е върната.");
 
             loan.ReturnDate = Today;
+            return OperationResult.Ok("Връщането е записано.");
         });
     }
 
