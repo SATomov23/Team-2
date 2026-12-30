@@ -12,6 +12,7 @@ builder.Services.AddLibraryData(builder.Configuration.GetConnectionString("Libra
 builder.Services.AddLibraryServices();
  
 var app = builder.Build();
+app.UseExceptionHandler("/Error");
 app.UseStaticFiles();
  
 app.MapControllerRoute(

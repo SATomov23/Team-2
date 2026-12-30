@@ -22,6 +22,8 @@ dotnet run --project SchoolLibrary.ConsoleApp --no-launch-profile --urls http://
 
 Връзката се задава в `SchoolLibrary.ConsoleApp/appsettings.json` или чрез променливата `ConnectionStrings__Library`. По подразбиране се използват `(localdb)\MSSQLLocalDB`, база `SchoolLibrary` и Windows Authentication. Миграцията създава таблиците и зарежда 10 книги, 4 жанра, 5 читатели и 3 заемания.
 
+Ако сайтът покаже „Базата данни е недостъпна“, провери дали SQL Server работи и дали връзката сочи към правилната база. Изпълни `dotnet ef database update` с параметрите по-горе, за да приложиш миграциите.
+
 ## Проекти
 
 - `SchoolLibrary.ConsoleApp` е ASP.NET Core MVC стартовият проект с контролери и Razor изгледи.

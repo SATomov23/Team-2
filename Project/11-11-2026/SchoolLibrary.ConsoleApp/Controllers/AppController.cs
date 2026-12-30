@@ -11,5 +11,5 @@ public abstract class AppController : Controller
     }
 
     protected static bool IsOperationError(Exception error) =>
-        error is ArgumentException or InvalidOperationException or KeyNotFoundException;
+        error.InnerException is null && error is (ArgumentException or InvalidOperationException or KeyNotFoundException);
 }
