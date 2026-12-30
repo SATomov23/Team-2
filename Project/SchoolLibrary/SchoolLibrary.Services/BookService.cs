@@ -14,7 +14,7 @@ public class BookService
 
     public List<BookListItem> SearchBooks(string? search)
     {
-        return _repository.GetList(search);
+        return _repository.GetList(new BookFilter { Search = search });
     }
 
     public Book? GetBook(int id)

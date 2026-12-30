@@ -12,18 +12,34 @@ public class EfBookRepository : IBookRepository
         _context = context;
     }
 
-    public List<BookListItem> GetList(string? search)
+    public List<BookListItem> GetList(BookFilter filter)
     {
-        IQueryable<Book> query = _context.Books;
+        IQueryable<Book> query = _context.Books.AsNoTracking();
 
-        if (!string.IsNullOrWhiteSpace(search))
+        if (!string.IsNullOrWhiteSpace(filter.Search))
         {
-            string term = search.Trim();
+            string term = filter.Search.Trim();
             query = query.Where(b => b.Title.Contains(term) || b.Author.Contains(term));
         }
 
-        return query
-            .OrderBy(b => b.Title)
+        if (filter.GenreId is int genreId)
+        {
+            query = query.Where(book => book.GenreId == genreId);
+        }
+
+        if (filter.OnlyAvailable)
+        {
+            query = query.Where(book => book.Loans.Count(loan => loan.ReturnDate == null) < book.TotalCopies);
+        }
+
+        var sorted = filter.Sort switch
+        {
+            "author" => query.OrderBy(book => book.Author).ThenBy(book => book.Title),
+            "year" => query.OrderByDescending(book => book.Year).ThenBy(book => book.Title),
+            _ => query.OrderBy(book => book.Title)
+        };
+
+        return sorted.ThenBy(book => book.Id)
             .Select(b => new BookListItem
             {
                 Id = b.Id,
