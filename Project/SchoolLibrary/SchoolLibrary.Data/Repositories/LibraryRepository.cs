@@ -20,19 +20,22 @@ internal sealed class LibraryRepository(LibraryDbContext context) : ILibraryRepo
         using var transaction = context.Database.BeginTransaction(IsolationLevel.Serializable);
         try
         {
-            // Take the lock before reading availability so concurrent writes do not try
-            // to upgrade shared row locks at the same time.
-            var result = new SqlParameter("@result", SqlDbType.Int) { Direction = ParameterDirection.Output };
-            context.Database.ExecuteSqlRaw(
-                """
-                EXEC @result = sys.sp_getapplock
-                    @Resource = N'SchoolLibrary.Write',
-                    @LockMode = N'Exclusive',
-                    @LockOwner = N'Transaction',
-                    @LockTimeout = 10000;
-                """, result);
-            if (result.Value is not int status || status < 0)
-                throw new InvalidOperationException("Библиотеката обработва друга промяна. Опитайте отново.");
+            if (context.Database.IsSqlServer())
+            {
+                // Take the lock before reading availability so concurrent writes do not try
+                // to upgrade shared row locks at the same time.
+                var result = new SqlParameter("@result", SqlDbType.Int) { Direction = ParameterDirection.Output };
+                context.Database.ExecuteSqlRaw(
+                    """
+                    EXEC @result = sys.sp_getapplock
+                        @Resource = N'SchoolLibrary.Write',
+                        @LockMode = N'Exclusive',
+                        @LockOwner = N'Transaction',
+                        @LockTimeout = 10000;
+                    """, result);
+                if (result.Value is not int status || status < 0)
+                    throw new InvalidOperationException("Библиотеката обработва друга промяна. Опитайте отново.");
+            }
 
             operation();
             context.SaveChanges();

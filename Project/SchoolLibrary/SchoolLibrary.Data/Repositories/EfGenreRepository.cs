@@ -15,8 +15,11 @@ public class EfGenreRepository(LibraryDbContext context) : IGenreRepository
         .Include(genre => genre.Books.Where(book => !book.IsArchived))
         .FirstOrDefault(genre => genre.Id == id);
 
-    public bool NameExists(string name, int? exceptId = null) =>
-        context.Genres.Any(genre => genre.Name == name && genre.Id != exceptId);
+    public bool NameExists(string name, int? exceptId = null)
+    {
+        string normalized = name?.Trim() ?? "";
+        return context.Genres.Any(genre => genre.Name == normalized && genre.Id != exceptId);
+    }
 
     public void Add(Genre genre)
     {
