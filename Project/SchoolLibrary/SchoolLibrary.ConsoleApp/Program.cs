@@ -1,18 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SchoolLibrary.Data;
 using SchoolLibrary.Data.Repositories;
 using SchoolLibrary.Services;
 
-var configuration = new ConfigurationBuilder()
-    .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-    .Build();
-
 var services = new ServiceCollection();
 services.AddDbContext<LibraryDbContext>(options =>
-    options.UseSqlServer(configuration.GetConnectionString("Library")));
+    options.UseSqlServer(LibraryConfiguration.GetConnectionString()));
 services.AddScoped<IBookRepository, EfBookRepository>();
 services.AddScoped<BookService>();
 
