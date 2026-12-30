@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.DependencyInjection;
 using SchoolLibrary.Data;
 using SchoolLibrary.Services;
@@ -18,63 +19,81 @@ while (running)
     Console.Write("Избор: ");
     string? choice = Console.ReadLine();
 
+    if (choice is null || choice == "0")
+    {
+        running = false;
+        continue;
+    }
+
     using var scope = serviceProvider.CreateScope();
     var bookService = scope.ServiceProvider.GetRequiredService<BookService>();
 
-    if (choice == "1")
+    try
     {
-        Console.Write("Търсене по заглавие или автор (Enter за всички): ");
-        string? search = Console.ReadLine();
-        var books = bookService.SearchBooks(search);
-
-        Console.WriteLine();
-        Console.WriteLine($"{"№",-4} | {"Заглавие",-40} | {"Автор",-22} | {"Жанр",-20} | {"Год.",-5} | Наличност");
-        Console.WriteLine(new string('-', 110));
-
-        foreach (var b in books)
+        if (choice == "1")
         {
-            Console.ForegroundColor = b.AvailableCopies > 0 ? ConsoleColor.Green : ConsoleColor.Red;
-            string availability = $"{b.AvailableCopies} от {b.TotalCopies}";
-            Console.ResetColor();
+            Console.Write("Търсене по заглавие или автор (Enter за всички): ");
+            string? search = Console.ReadLine();
+            var books = bookService.SearchBooks(search);
 
-            Console.Write($"{b.Id,-4} | {b.Title,-40} | {b.Author,-22} | {b.GenreName,-20} | {b.Year,-5} | ");
-            Console.ForegroundColor = b.AvailableCopies > 0 ? ConsoleColor.Green : ConsoleColor.Red;
-            Console.WriteLine(availability);
-            Console.ResetColor();
-        }
-    }
-    else if (choice == "2")
-    {
-        Console.Write("Въведете Id на книга: ");
-        if (int.TryParse(Console.ReadLine(), out int id))
-        {
-            var book = bookService.GetBook(id);
-            if (book == null)
+            Console.WriteLine();
+            Console.WriteLine($"{"№",-4} | {"Заглавие",-40} | {"Автор",-22} | {"Жанр",-20} | {"Год.",-5} | Наличност");
+            Console.WriteLine(new string('-', 110));
+
+            foreach (var b in books)
             {
-                Console.WriteLine("Книгата не е намерена.");
+                string availability = $"{b.AvailableCopies} от {b.TotalCopies}";
+
+                Console.Write($"{b.Id,-4} | {b.Title,-40} | {b.Author,-22} | {b.GenreName,-20} | {b.Year,-5} | ");
+                Console.ForegroundColor = b.AvailableCopies > 0 ? ConsoleColor.Green : ConsoleColor.Red;
+                Console.WriteLine(availability);
+                Console.ResetColor();
+            }
+        }
+        else if (choice == "2")
+        {
+            Console.Write("Въведете Id на книга: ");
+            if (int.TryParse(Console.ReadLine(), out int id))
+            {
+                var book = bookService.GetBook(id);
+                if (book == null)
+                {
+                    Console.WriteLine("Книгата не е намерена.");
+                }
+                else
+                {
+                    Console.WriteLine($"\nЗаглавие: {book.Title}");
+                    Console.WriteLine($"Автор: {book.Author}");
+                    Console.WriteLine($"Жанр: {book.Genre.Name}");
+                    Console.WriteLine($"Година: {book.Year}");
+                    Console.WriteLine($"Общо копия: {book.TotalCopies}");
+                }
             }
             else
             {
-                Console.WriteLine($"\nЗаглавие: {book.Title}");
-                Console.WriteLine($"Автор: {book.Author}");
-                Console.WriteLine($"Жанр: {book.Genre.Name}");
-                Console.WriteLine($"Година: {book.Year}");
-                Console.WriteLine($"Общо копия: {book.TotalCopies}");
+                Console.WriteLine("Невалиден номер.");
             }
         }
         else
         {
-            Console.WriteLine("Невалиден номер.");
+            Console.WriteLine("Невалиден избор. Опитайте отново.");
         }
     }
-    else if (choice == "0")
+    catch (Exception error) when (IsDatabaseUnavailable(error))
     {
-        running = false;
-    }
-    else
-    {
-        Console.WriteLine("Невалиден избор. Опитайте отново.");
+        Console.WriteLine("Базата данни е недостъпна. Проверете SQL Server и изпълнете dotnet ef database update.");
     }
 
     Console.WriteLine();
+}
+
+static bool IsDatabaseUnavailable(Exception error)
+{
+    for (Exception? cause = error; cause is not null; cause = cause.InnerException)
+    {
+        if (cause is SqlException { Number: -2 or -1 or 2 or 26 or 40 or 50 or 52 or 53 or 207 or 208 or 233 or 4060 or 4064 or 18456 })
+            return true;
+    }
+
+    return false;
 }
